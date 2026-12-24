@@ -7,6 +7,7 @@ import tempfile
 
 from PIL import Image
 
+from keypose_sequence import MAX_KEYPOSES, run_sequence
 from lab_tasks import PULSE_PROFILES, TASKS, THERMAL_ROI
 from pilot import EpisodeKey, GOAL, LEGEND, SPACING, VISIBILITY
 from pilot_console import Bench, CHANNELS
@@ -21,6 +22,8 @@ ALL = list(CHANNELS)
 
 
 class Skillbook:
+    observations = OBSERVATIONS
+
     def __init__(self, bench, condition, task=None, heat_timing="event", select_heat_detail=False):
         self.bench, self.condition = bench, condition
         self.task = task
@@ -49,28 +52,43 @@ class Skillbook:
             timing = "Optional at_s returns a new thermal frame at an absolute future multiple of 0.25 s up to 12 s."
             if self.heat_timing == "event":
                 timing += " Optionally give roi_at_least_C to return the first new central ROI reading at or above that temperature, or the frame at at_s if it never occurs."
-            if self.select_heat_detail and self.condition in ("C", "D", "E"):
+            if self.select_heat_detail and self.condition in ("C", "D", "E", "F"):
                 timing += " Optional detail can be full (32x24) or cup_roi (the original central 4x4 pixels). Both report the same central median."
             elif self.select_heat_detail:
                 timing += " The full camera packet includes the cup ROI for both full and cup_roi requests."
             packet["commands"]["sense_heat"] = timing
-        if self.condition == "A":
+        if self.condition in ("AP", "F"):
+            menu.append("execute_sequence")
+            packet["commands"]["execute_sequence"] = (
+                f"Send keyposes: 1 to {MAX_KEYPOSES} ordered targets. Each is a move "
+                "(xyz_m, optional tilt_deg and roll_deg), a gap_mm, or both (move first, "
+                "then grip at arrival). Use null for unused fields. Plan only until the next "
+                "needed observation. Feedback arrives at the end. An IK failure stops the "
+                "sequence; earlier actions remain in effect."
+            )
+        if self.condition in ("A", "AP"):
             packet["initial"] = self.bench.execute({"op": "observe", "sensors": ALL})
         if self.condition == "B":
             packet["first_request"] = {"skill": "select_kit", "choices_from": list(OBSERVATIONS)}
         if self.condition == "D":
             packet["memory"] = "Optional valid_facts list replaces retained facts, up to 1200 characters total. Include evidence, time, and when to check again."
-        if self.condition == "E":
+        if self.condition in ("E", "F"):
             packet["commands"]["observe_after"] = (
                 "On move or set_grip, optionally list sensing skill names here to receive "
                 "those sensors at motion completion. A separate sensing command remains available."
             )
+            if self.condition == "F":
+                packet["commands"]["observe_after"] += (
+                    " Also valid once at the top level of execute_sequence, for its final endpoint."
+                )
         return packet
 
     def step(self, req):
         if not isinstance(req, dict) or not isinstance(req.get("skill"), str):
             raise ValueError("Expected an object with a single skill name")
         name = req["skill"]
+        if name == "execute_sequence" and self.condition in ("AP", "F"):
+            return run_sequence(self, req)
         allowed = {"skill"}
         if name == "select_kit":
             allowed.add("choices")
@@ -78,7 +96,7 @@ class Skillbook:
             allowed.update(("xyz_m", "tilt_deg", "roll_deg"))
         if name == "set_grip":
             allowed.add("gap_mm")
-        if self.condition == "E" and name in ("move", "set_grip"):
+        if self.condition in ("E", "F") and name in ("move", "set_grip"):
             allowed.add("observe_after")
         if self.task == "thermal_window" and name == "sense_heat":
             allowed.add("at_s")
@@ -120,7 +138,7 @@ class Skillbook:
             ):
                 raise ValueError("observe_after must list available sensing skills")
             channels = [channel for k in dict.fromkeys(choices) for channel in OBSERVATIONS[k]]
-        if self.condition == "A":
+        if self.condition in ("A", "AP"):
             channels = ALL
         elif self.condition == "B":
             channels = [s for k in self.kit for s in OBSERVATIONS[k]]
@@ -138,7 +156,7 @@ class Skillbook:
             raise ValueError("Choose an at_s deadline for the thermal trigger")
         else:
             packet = self.bench.execute(cmd)
-        if req.get("detail") == "cup_roi" and self.condition in ("C", "D", "E"):
+        if req.get("detail") == "cup_roi" and self.condition in ("C", "D", "E", "F"):
             heat = packet["sensors"]["thermal"]
             source = Path(heat["image"])
             cropped = source.with_stem(source.stem + "-crop")
@@ -155,7 +173,7 @@ class Skillbook:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--condition", choices=list("ABCDE"), default="C")
+    parser.add_argument("--condition", choices=[*list("ABCDE"), "AP", "F"], default="C")
     parser.add_argument("--seed", type=int, default=20261201)
     parser.add_argument("--visibility", choices=VISIBILITY, default=VISIBILITY[0])
     parser.add_argument("--sample", choices=("fixture", "can", "vial"), default="fixture")
@@ -215,6 +233,8 @@ def main():
                     result = book.step(req)
                 except (ValueError, TypeError, KeyError) as error:
                     result = {"error": str(error)}
+                    if hasattr(error, "sequence"):
+                        result.update(sequence=error.sequence, robot=bench.robot_state())
                 emit(req, result)
                 if result.get("terminal"):
                     break
