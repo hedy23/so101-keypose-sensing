@@ -7,8 +7,8 @@
   <meta name="description" content="조작 중 어떤 센서 데이터를 언제 모델에 전달해야 할까? MuJoCo 16개 장면에서 기존 세 관측 방식과 연속 동작을 허용한 두 조건을 비교했다.">
   <title>When a Robot Needs to Sense · Sensor Skillbook</title>
   <meta property="og:title" content="When a Robot Needs to Sense · Sensor Skillbook">
-  <meta property="og:description" content="같은 모델과 조작 명령을 사용해 전체 센서 데이터 자동 전달, 별도 요청, 동작 직후 요청을 비교한 로봇 조작 연구.">
-  <meta property="og:image" content="https://jhyeong687.github.io/so101-sensing-cost/sensing-feedback/executions/can_transfer/2026156000-E/poster.webp">
+  <meta property="og:description" content="같은 16개 장면에서 A·C·E와 연속 동작을 허용한 A′·F를 비교한다. 80개 실행 영상에서 모델의 센서 입력과 명령을 확인할 수 있다.">
+  <meta property="og:image" content="https://hedy23.github.io/so101-keypose-sensing/sensing-feedback/executions/can_transfer/2026156000-E/poster.webp">
   <link rel="stylesheet" href="style.css?v=decision-camera-2">
   <link rel="stylesheet" href="materials.css?v=decision-camera-2">
   <link rel="stylesheet" href="task-demos.css?v=decision-camera-2">
@@ -26,14 +26,14 @@
   <script defer src="task-demos.js?v=lab-chapters-1"></script>
   <script defer src="playback-speed.js?v=decision-camera-2"></script>
   <script defer src="lab-films.js?v=lab-chapters-1"></script>
-  <link rel="canonical" href="https://jhyeong687.github.io/so101-sensing-cost/">
-  <link rel="stylesheet" href="sensing-feedback/study.css?v=decision-3">
+  <link rel="canonical" href="https://hedy23.github.io/so101-keypose-sensing/">
+  <link rel="stylesheet" href="sensing-feedback/study.css?v=keypose-1">
   <script defer src="project-films.js?v=1"></script>
   <script defer src="sensing-feedback/waveforms.js?v=unified-1"></script>
   <script defer src="sensing-feedback/results-chart.js?v=decision-3"></script>
   <script defer src="sensing-feedback/scene-chart.js?v=1"></script>
   <script defer src="sensing-feedback/study.js?v=unified-1"></script>
-  <script defer src="sensing-feedback/executions.js?v=decision-3"></script>
+  <script defer src="sensing-feedback/executions.js?v=keypose-1"></script>
   <script defer src="sensing-feedback/acoustic-runs.js?v=unified-1"></script>
 </head>
 <body>
@@ -49,7 +49,7 @@
     <h1 id="paper-title" lang="en">When a Robot <em>Needs to Sense</em></h1>
     <p class="paper-subtitle" lang="en">Input Cost, Timing, and Encoding</p>
     <p class="research-question"><strong>로봇이 조작할 때, 어떤 센서 데이터를 언제 받아야 할까?</strong></p>
-    <p class="research-summary">기존 A·C·E 실험에서는 16개 장면 중 각 조건이 15번 성공했다. 필요한 센서만 따로 요청한 방식은 모델 호출이 가장 많았다. 기존 세 조건 중에서는 <strong>전체 센서를 한꺼번에 보낼 때 성공당 환산 비용이 가장 낮았다.</strong></p>
+    <p class="research-summary">같은 16개 장면에서 기존 A·C·E와 연속 동작을 허용한 A′·F를 비교했다. <strong>A는 총 토큰이 가장 적었고, A′는 16번 모두 성공했다.</strong> F는 E보다 총 토큰을 11.46% 덜 썼고, 캐시 할인을 반영한 성공당 환산액이 가장 낮았다.</p>
     <p class="authors" lang="en"><span>Jinhyeong Lee</span> · <span>Dowon Kim</span> · <span>Sia Park</span> · <span>Seunghyeon Park</span> · <span>Donggeun Choi</span><small>Equal contribution · Co-first authors</small></p>
     <div class="paper-actions">
       <a class="primary-resource" href="sensing-feedback/When-a-Robot-Needs-to-Sense.pdf" download="When-a-Robot-Needs-to-Sense.pdf">논문 PDF <span aria-hidden="true">↓</span></a>
@@ -78,7 +78,7 @@
         <strong>스포이드 한 방울</strong><span>양쪽 버튼을 눌러 종이에 떨어뜨린다.</span>
       </a>
     </nav>
-    <p class="gallery-caption">미리보기는 동작 직후 요청(E)으로 실행한 장면이다. 과제를 누르면 같은 장면의 세 방식을 비교할 수 있다.</p>
+    <p class="gallery-caption">미리보기는 동작 직후 요청(E)으로 실행한 장면이다. 과제를 누르면 같은 장면의 다섯 조건을 비교할 수 있다.</p>
   </section>
   <section class="findings-strip" aria-label="핵심 결과">
     <a href="#comparison">
@@ -112,7 +112,7 @@
 </nav></details></aside>
 <div class="chapter-body">
 <div class="study"><section id="astra-runs"><div class="sectionhead"><p class="eyebrow">Astra in MuJoCo</p><h2>로봇은 방금 무엇을 보고 움직였을까?</h2></div>
-<p class="readable">Sensor Skillbook에서 Astra는 로봇을 움직이거나 센서 데이터를 요청한다. 같은 장면에서 관측 방식을 바꾸면 모델이 받은 입력과 다음 명령을 비교할 수 있다.</p>
+<p class="readable">과제와 장면을 고른 뒤 A·C·E·A′·F를 바꿔 보자. 각 호출에서 모델이 받은 센서 입력과 실제 명령을 확인할 수 있다. 기존 A·C·E는 R4 그리퍼, 후속 A′·F는 공개 근사 형상으로 실행했다.</p>
 <p class="links"><a href="keypose-study/actions.html">A′·F 후속 실험 32회 · 호출별 명령 보기</a></p>
 <p id="cohort-progress" class="note" role="status">실행 기록을 불러오는 중</p>
 <div id="cohort-player" hidden>
@@ -146,8 +146,8 @@
 <dialog id="cohort-detail"><form method="dialog"><h2>센서 원본</h2><button>닫기</button></form><p class="sample-caption"></p><div class="sample-detail"></div></dialog>
 <p id="cohort-usage" class="note"></p>
 <section class="result-block"><h3>판단과 실행 · 전체 호출</h3><div class="table-viewport" tabindex="0" role="region" aria-label="호출 기록"><table><thead><tr><th>호출</th><th>스킬</th><th>응답 대기</th><th>입력 토큰</th><th>출력 토큰</th><th>동작 후 시각</th></tr></thead><tbody id="cohort-ledger"></tbody></table></div></section>
-<p><a id="cohort-csv" download>호출 기록 CSV</a> · <a id="cohort-trace">실행 시각 JSON</a> · <a href="sensing-feedback/executions/index.json">48개 배정과 공개 결과</a></p></div>
-<p class="note">영상은 MuJoCo 시간으로 재생하며 합성 마이크 소리를 담았다. 전체 경과에는 모델 응답 대기를 포함했다. 각 조건의 금액은 해당 실행에서 확인한 토큰에 당시 API 단가를 적용한 추정치다.</p>
+<p><a id="cohort-csv" download>호출 기록 CSV</a> · <a id="cohort-trace">실행 시각 JSON</a> · <a href="sensing-feedback/executions/index.json">기존 48회 원장</a> · <a href="keypose-study/executions/index.json">후속 32회 원장</a></p></div>
+<p class="note">영상은 MuJoCo 시간으로 재생하며 합성 마이크 소리를 담았다. 기존 영상은 초당 50프레임, 후속 영상은 10프레임이다. 전체 경과에는 모델 응답 대기를 포함했다. 각 금액은 사용 토큰에 기존 연구의 API 단가를 적용한 추정치다.</p>
 <p class="readable"><a href="?case=2026156200-E&amp;call=7#astra-runs">단단한 통을 다시 잡은 7번째 호출</a>에서 양손의 힘은 약 0.07 N과 0.22 N이었다. Astra는 턱 간격을 27 mm에서 25.5 mm로 좁히고 동작 직후의 촉각과 손목 영상을 다시 요청했다.</p>
 
 </section>
