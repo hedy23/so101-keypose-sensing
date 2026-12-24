@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "experiments/2026-12-05/assignments.csv"
 DIGEST = "6be6a9ecfcd6f021c25b222e1f10c9a8f833fb6226511c1ae1324630c071c403"
 ARMS = ("A", "C", "E", "AP", "F")
+DEFAULT_MODEL = "gpt-6.3-astra"
+ARCHIVE_MODEL = "gpt-6.2-astra"
+MODELS = (DEFAULT_MODEL, ARCHIVE_MODEL)
 
 
 def plan(mode="all"):
@@ -36,5 +39,9 @@ def plan(mode="all"):
     return result
 
 
-def run_root(mode):
-    return ROOT / "runs" / ("keypose-study" if mode == "all" else "keypose-extension")
+def run_root(mode, model=DEFAULT_MODEL):
+    """Keep the published 6.2 ledgers in their original locations."""
+    if mode not in ("all", "extension") or model not in MODELS:
+        raise ValueError("Unknown keypose mode or model")
+    name = "keypose-study" if mode == "all" else "keypose-extension"
+    return ROOT / "runs" / (name if model == ARCHIVE_MODEL else f"{name}-{model}")

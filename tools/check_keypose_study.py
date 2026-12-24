@@ -7,7 +7,7 @@ import tempfile
 from unittest import TestCase, main
 from unittest.mock import patch
 
-from keypose_plan import ARMS, SOURCE, ROOT, plan
+from keypose_plan import ARMS, SOURCE, ROOT, ARCHIVE_MODEL, DEFAULT_MODEL, plan, run_root
 from run_keypose_study import register, remaining, run_scene
 from run_astra_study import Astra, decision_contract
 from run_registered_astra import episode_key
@@ -16,6 +16,17 @@ from replay_endpoint import check as replay
 
 
 class Checks(TestCase):
+    def test_model_isolation(self):
+        self.assertEqual(DEFAULT_MODEL, "gpt-6.3-astra")
+        for mode in ("all", "extension"):
+            self.assertNotEqual(run_root(mode), run_root(mode, ARCHIVE_MODEL))
+            self.assertIn(DEFAULT_MODEL, run_root(mode).name)
+        self.assertEqual(run_root("extension", ARCHIVE_MODEL).name, "keypose-extension")
+        with tempfile.TemporaryDirectory() as d:
+            for model in (DEFAULT_MODEL, ARCHIVE_MODEL):
+                agent = Astra(Path(d), 0, condition="F", model=model)
+                self.assertEqual(agent.command[agent.command.index("-m") + 1], model)
+
     def test_plan(self):
         full = plan()
         extension = plan("extension")
@@ -52,6 +63,7 @@ class Checks(TestCase):
         # Synthetic controller issues a valid grip and then an unreachable pose.
         # The second turn sees the updated state and stops. No token receipts are made.
         def decide(agent, prompt, images):
+            self.assertEqual(agent.command[agent.command.index("-m") + 1], DEFAULT_MODEL)
             packet = json.loads(prompt)
             if packet["earlier_public_turns"]:
                 now = packet["latest_observation"]
@@ -71,6 +83,9 @@ class Checks(TestCase):
             root = Path(tmp)
             rows = plan("extension")
             register(root, "extension", rows, 1)
+            self.assertEqual(json.loads((root / "manifest.json").read_bytes())["model"], DEFAULT_MODEL)
+            with self.assertRaises(RuntimeError):
+                register(root, "extension", rows, 1, ARCHIVE_MODEL)
             group = rows[:2]
             self.assertEqual(remaining(root, group), group)
             run_scene((root, group))

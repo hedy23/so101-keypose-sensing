@@ -12,7 +12,7 @@ from itertools import groupby
 from multiprocessing import get_context
 from pathlib import Path
 
-from keypose_plan import ROOT, DIGEST, plan, run_root
+from keypose_plan import ROOT, DIGEST, DEFAULT_MODEL, MODELS, plan, run_root
 from study_lock import lock_run
 
 
@@ -35,14 +35,16 @@ def manifest(path, data):
     freeze(path, (json.dumps(data, sort_keys=True, indent=2) + "\n").encode())
 
 
-def register(root, mode, rows, workers):
+def register(root, mode, rows, workers, model=DEFAULT_MODEL):
     import mujoco
     import numpy
     import PIL
-    from run_astra_study import MODEL, EFFORT, SCHEMA_FILES, Astra
+    from run_astra_study import EFFORT, SCHEMA_FILES, Astra
     from run_registered_astra import episode_key, registration
     from keypose_sequence import MAX_KEYPOSES
 
+    if model not in MODELS:
+        raise ValueError("Unknown keypose model")
     registration()  # Original checks on fixtures and seed matching.
     profile = (ROOT / "environment/gripper/profile.txt").read_text().strip()
     paths = [p for p in (ROOT / "environment").rglob("*")
@@ -50,7 +52,7 @@ def register(root, mode, rows, workers):
     paths += [ROOT / "tools" / name for name in
               ("run_astra_study.py", "run_registered_astra.py", "keypose_plan.py", "run_keypose_study.py")]
     hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-    common = dict(backend="chatgpt_subscription_codex_cli", model=MODEL, reasoning_effort=EFFORT,
+    common = dict(backend="chatgpt_subscription_codex_cli", model=model, reasoning_effort=EFFORT,
                   mode=mode, keypose_limit=MAX_KEYPOSES, geometry_profile=profile,
                   history_turns=5, identical_action_limit=5, decision_timeout_s=None,
                   assignments_sha256=DIGEST, cash_api_charge_measured=False,
@@ -68,7 +70,7 @@ def register(root, mode, rows, workers):
         manifest(folder / "manifest.json", spec)
         with tempfile.TemporaryDirectory() as work:
             for arm in arms:
-                Astra(Path(work), 0, task, "event", task == "thermal_window", arm)
+                Astra(Path(work), 0, task, "event", task == "thermal_window", arm, model=model)
                 for filename in ("instructions.txt", SCHEMA_FILES[arm]):
                     freeze(folder / filename, (Path(work) / filename).read_bytes())
 
@@ -95,13 +97,16 @@ def run_scene(job):
     from run_astra_study import Astra, simulate
     from run_registered_astra import episode_key
     root, scene = job
+    model = json.loads((root / "manifest.json").read_bytes())["model"]
+    if model not in MODELS:
+        raise ValueError("Unregistered keypose model")
     for row in remaining(root, scene):
         task, arm = row["task"], row["arm"]
         case = root / task / (row["seed"] + "-" + arm)
         options = settings(task)
         options.pop("task")
         with tempfile.TemporaryDirectory(prefix="astra-controller-") as work:
-            agent = Astra(Path(work), 0, task, "event", task == "thermal_window", arm)
+            agent = Astra(Path(work), 0, task, "event", task == "thermal_window", arm, model=model)
             outcome = simulate(episode_key(row), arm, case, agent, **options)
         if outcome["outcome"] == "infrastructure_error":
             raise RuntimeError(f"Inspect the failed turn before continuing: {case}")
@@ -110,11 +115,15 @@ def run_scene(job):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("all", "extension"), default="all")
+    parser.add_argument("--model", choices=MODELS, default=DEFAULT_MODEL,
+                        help="Codex model for every arm in this run (default: %(default)s)")
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=2)
     parser.add_argument("--csv", type=Path, help="Write a new assignment CSV, never overwrite")
     parser.add_argument("--live", action="store_true", help="Send model requests using your ChatGPT subscription")
     args = parser.parse_args()
     rows = plan(args.mode)
+    root = run_root(args.mode, args.model)
+    print(f"Model: {args.model} | Results: {root.relative_to(ROOT)}")
     print(f"{len(rows)} slots, {len(set(r['seed'] for r in rows))} scenes, {dict(Counter(r['arm'] for r in rows))}")
     if args.csv:
         with args.csv.open("x", encoding="utf-8", newline="") as stream:
@@ -130,11 +139,10 @@ def main():
         parser.error("Codex CLI is not on PATH. Install it or add its bin directory, then run codex login.")
     if login.returncode or "using ChatGPT" not in login.stdout + login.stderr:
         parser.error("Run codex login with ChatGPT, then check codex login status. No model requests sent.")
-    root = run_root(args.mode)
     root.mkdir(exist_ok=True, parents=True)
     with (root / "run.lock").open("a") as lock:
         lock_run(lock)
-        register(root, args.mode, rows, args.workers)
+        register(root, args.mode, rows, args.workers, args.model)
         with ProcessPoolExecutor(max_workers=args.workers, mp_context=get_context("spawn")) as pool:
             for wave, batch in groupby(rows, key=lambda r: r["wave"]):
                 scenes = [list(group) for _, group in groupby(batch, key=lambda r: r["seed"])]

@@ -211,7 +211,8 @@ def decision_contract(task, heat_timing, select_heat_detail, condition):
 
 
 class Astra:
-    def __init__(self, directory, timeout, task="warm_transfer", heat_timing="event", select_heat_detail=False, condition="A"):
+    def __init__(self, directory, timeout, task="warm_transfer", heat_timing="event", select_heat_detail=False,
+                 condition="A", *, model=MODEL):
         self.directory = directory
         self.timeout = timeout or None
         schema = directory / SCHEMA_FILES[condition]
@@ -225,7 +226,7 @@ class Astra:
         self.command = [
             "codex", "-a", "never", "exec", "--ignore-user-config", "--ignore-rules",
             "--ephemeral", "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(directory),
-            "-m", MODEL, "-c", f'model_reasoning_effort="{EFFORT}"', "-c", 'web_search="disabled"',
+            "-m", model, "-c", f'model_reasoning_effort="{EFFORT}"', "-c", 'web_search="disabled"',
             "-c", 'forced_login_method="chatgpt"', "-c", "memories.use_memories=false",
             "-c", "memories.generate_memories=false", "-c", "features.omit_skill_descriptions=true",
             "-c", "hide_agent_reasoning=true", "-c", "suppress_unstable_features_warning=true",
