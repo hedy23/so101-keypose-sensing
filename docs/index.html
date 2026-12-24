@@ -53,8 +53,9 @@
     <p class="authors" lang="en"><span>Jinhyeong Lee</span> · <span>Dowon Kim</span> · <span>Sia Park</span> · <span>Seunghyeon Park</span> · <span>Donggeun Choi</span><small>Equal contribution · Co-first authors</small></p>
     <div class="paper-actions">
       <a class="primary-resource" href="sensing-feedback/When-a-Robot-Needs-to-Sense.pdf" download="When-a-Robot-Needs-to-Sense.pdf">논문 PDF <span aria-hidden="true">↓</span></a>
-      <a href="https://github.com/jhyeong687/so101-sensing-cost">코드 <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/hedy23/so101-keypose-sensing">코드 <span aria-hidden="true">↗</span></a>
       <a href="#record">실험 데이터</a>
+      <a href="#keypose-replay">A′·F 연속 동작 재생</a>
     </div>
   </header>
   <section class="task-gallery" id="pilot" aria-labelledby="task-gallery-title">
@@ -160,6 +161,16 @@
 <section class="result-block totals-section"><h3 id="comparison-tables">조건별·과제별 수치</h3>
 <div class="table-viewport" tabindex="0" role="region" aria-label="공통 장면의 세 조건 비교"><table id="condition-totals"><thead><tr><th scope='col'>조건</th><th scope='col'>성공 / 배정</th><th scope='col'>모델 판단 횟수</th><th scope='col'>별도 센서 데이터 요청</th><th scope='col'>성공 1건당 환산액</th></tr></thead><tbody><tr><th scope='row'>A · 전체 센서</th><td>15 / 16</td><td>134</td><td>12</td><td>$0.638</td></tr><tr><th scope='row'>C · 별도 요청</th><td>15 / 16</td><td>270</td><td>129</td><td>$0.930</td></tr><tr><th scope='row'>E · 동작 직후 요청</th><td>15 / 16</td><td>192</td><td>52</td><td>$0.876</td></tr></tbody></table></div>
 <div class="table-viewport" tabindex="0" role="region" aria-label="과제별 성공과 평균 호출"><table id="task-totals"><caption>과제별 성공 / 배정 · 한 실행의 평균 호출 수</caption><thead><tr><th scope="col">과제</th><th scope="col">전체 A</th><th scope="col">별도 요청 C</th><th scope="col">동작 직후 E</th></tr></thead><tbody><tr><th scope='row'>얇은 캔 이송</th><td>6 / 6 · 10.5회</td><td>6 / 6 · 22.2회</td><td>6 / 6 · 15.7회</td></tr><tr><th scope='row'>순간 가열 시험지</th><td>5 / 6 · 6.5회</td><td>5 / 6 · 11.2회</td><td>5 / 6 · 9.0회</td></tr><tr><th scope='row'>단단한 통 이송</th><td>2 / 2 · 9.5회</td><td>2 / 2 · 21.5회</td><td>2 / 2 · 12.5회</td></tr><tr><th scope='row'>스포이드 한 방울</th><td>2 / 2 · 6.5회</td><td>2 / 2 · 13.5회</td><td>2 / 2 · 9.5회</td></tr></tbody></table></div>
+</section>
+<section class="result-block" id="keypose-replay" aria-labelledby="keypose-title">
+<h3 id="keypose-title">A′·F · 연속 동작을 묶으면 명령은 얼마나 줄어들까?</h3>
+<p>같은 16개 장면에서 본실험의 명령을 MuJoCo로 다시 실행했다. A′는 동작 묶음이 끝나면 전체 센서를 받고, F는 그 시점에 요청한 센서만 받는다. 위치를 옮긴 뒤 그리퍼를 닫는 동작도 한 번에 지시할 수 있다.</p>
+<div class="table-viewport" tabindex="0" role="region" aria-label="기존 명령과 연속 동작 재생 명령 수 비교">
+<table><thead><tr><th scope="col">관측 방식</th><th scope="col">기존 명령 → 묶은 명령</th><th scope="col">명령 수 감소</th></tr></thead>
+<tbody><tr><th scope="row">전체 관측 · A → A′</th><td>134 → 86회</td><td>35.8%</td></tr>
+<tr><th scope="row">선택 관측 · E → F</th><td>192 → 144회</td><td>25.0%</td></tr></tbody></table></div>
+<p class="note">위 본실험에서 A·C·E는 모델이 직접 판단했다. 이번 재생에서는 모델을 새로 호출하지 않았다. A′와 F의 실제 토큰 사용량·비용·성공률은 아직 측정하지 않았다.</p>
+<p><a href="keypose-study/results.html">토큰·비용·과제별 비교</a> · <a href="keypose-study/replay.html">16개 장면의 다섯 조건 비교</a> · <a href="keypose-study/index.html">고정 동작의 물리 상태와 센서값 검증</a></p>
 </section>
 <section class="result-block"><h3>같은 장면끼리 비교한 결과와 비용 계산</h3>
 <figure class="depth-figure scene-study" id="paired-scenes"><div class="scene-display"><img src="sensing-feedback/registered-comparison.png" alt="동일 장면을 연결한 조건별 호출 수와 토큰 단가 환산액. 실패는 X로 표시함." loading="lazy"></div><figcaption>각 선은 과제와 초기 상태가 같은 한 장면이다. 실패한 실행은 ×로 표시했고, 그때의 호출과 비용도 포함했다. <a href="sensing-feedback/registered-comparison.png">원본 그림</a></figcaption></figure>
