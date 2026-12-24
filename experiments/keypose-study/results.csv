@@ -1,0 +1,6 @@
+task,arm,source,calls,input_tokens,output_tokens,episodes,success,total_tokens,success_pct,estimated_usd,estimated_usd_per_success,replay_episodes,replay_success,replay_success_pct,replay_requests,replay_reference,replay_request_change_pct,replay_rejected,physics_matches,calls_vs_A_pct,total_tokens_vs_A_pct,estimated_usd_per_success_vs_A_pct
+all,A,historical-2026-12-05,134,1627477,40056,16,15,1667533,93.75,9.5703056,0.6380203733333333333333333333,16,15,93.75,134,,,20,,0.0,0.0,0.0000
+all,C,historical-2026-12-05,270,2770939,63775,16,15,2834714,93.75,13.9496160,0.9299744,16,15,93.75,270,,,29,,101.4925,69.9945,45.7594
+all,E,historical-2026-12-05,192,2050990,59564,16,15,2110554,93.75,13.1453216,0.8763547733333333333333333333,16,15,93.75,192,,,21,,43.2836,26.5675,37.3553
+all,AP,unmeasured,,,,,,,,,,16,15,93.75,86,A,-35.8209,20,16,,,
+all,F,unmeasured,,,,,,,,,,16,15,93.75,144,E,-25.0,21,16,,,
