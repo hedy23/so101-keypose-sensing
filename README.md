@@ -6,11 +6,15 @@
 
 Sensor Skillbook은 이동·그리퍼 제어와 센서 데이터 요청을 연결하는 실험 인터페이스다. MuJoCo에서 같은 모델과 조작 명령을 두고 데이터가 돌아오는 세 가지 방식을 비교했다. 일곱 센서를 자동으로 전달하거나(A), 필요한 채널의 데이터를 별도 요청으로 받거나(C), 이동 명령과 함께 요청해 동작 직후 데이터를 받는다(E).
 
-[통합 프로젝트 페이지](https://jhyeong687.github.io/so101-sensing-cost/) · [최신 논문 PDF](https://jhyeong687.github.io/so101-sensing-cost/sensing-feedback/When-a-Robot-Needs-to-Sense.pdf) · [호출별 로봇 실행 데모](https://jhyeong687.github.io/so101-sensing-cost/#astra-runs) · [센서 실험실](https://jhyeong687.github.io/so101-sensing-cost/#field-study) · [데이터와 재현 코드](https://jhyeong687.github.io/so101-sensing-cost/#record)
+[통합 프로젝트 페이지](https://hedy23.github.io/so101-keypose-sensing/) · [80개 로봇 실행 영상과 모델 입력](https://hedy23.github.io/so101-keypose-sensing/#astra-runs) · [다섯 조건 실측표](https://hedy23.github.io/so101-keypose-sensing/keypose-study/results.html) · [센서 실험실](https://hedy23.github.io/so101-keypose-sensing/#field-study) · [원본 페이지](https://jhyeong687.github.io/so101-sensing-cost/) · [원 논문 PDF](https://jhyeong687.github.io/so101-sensing-cost/sensing-feedback/When-a-Robot-Needs-to-Sense.pdf)
 
 **공동 제1저자**　Jinhyeong Lee · Dowon Kim · Sia Park · Seunghyeon Park · Donggeun Choi (동등 기여)
 
-## 16개 장면의 본실험
+**2026-12-24 후속 실험**　[다섯 조건 실측표](#같은-16개-장면에서-동작을-묶으면-어떻게-달라질까) · [신규 325회 호출 기록](experiments/keypose-study/calls.csv) · [결과 해석 및 재현](experiments/keypose-study/README.ko.md) · [통합 페이지 소스](docs/index.html)
+
+[F의 네 번째 호출 보기](https://hedy23.github.io/so101-keypose-sensing/?case=2026156003-F&call=4#astra-runs)에서 모델은 목표 자세 두 개를 한 번에 지시하고, 동작 후 손목 카메라와 양손 촉각만 요청했다. 같은 장면에서 **A·C·E·A′·F** 버튼을 바꾸면 영상과 모델 입력, 명령, 사용 토큰을 비교할 수 있다.
+
+## 기존 16개 장면의 본실험
 
 네 과제의 같은 16개 장면을 세 관측 방식으로 실행했다. 세 조건은 각각 15/16회 성공했다. 전체 센서 전달, 별도 요청, 동작에 묶은 요청에서 모델 판단 횟수는 각각 134회, 270회, 192회였다. 실패한 실행까지 포함한 성공 한 건당 API 단가 환산액은 각각 $0.638, $0.930, $0.876이었다. [실험 설계와 기록](experiments/2026-12-05/README.ko.md) · [48회 실행 원장](experiments/2026-12-05/subscription-study/episodes.csv)
 
@@ -18,21 +22,25 @@ Sensor Skillbook은 이동·그리퍼 제어와 센서 데이터 요청을 연�
 
 한 번의 판단으로 최대 세 목표 자세를 정할 수 있도록 두 조건을 추가했다. **A′**는 동작 묶음을 마치면 전체 센서를 받고, **F**는 그때 요청한 센서만 받는다. 원본의 네 과제와 성공 판정 기준은 유지했다.
 
-| 관측 방식 | 원 실험 성공률 | 실측 총 토큰 | 성공당 환산액 | MuJoCo 재생 명령 수 | 명령 수 변화 |
-|---|---:|---:|---:|---:|---:|
-| A · 전체 전달 | 93.75% | 1,667,533 | $0.638 | 134 | 기준 |
-| C · 별도 요청 | 93.75% | 2,834,714 | $0.930 | 270 | A 대비 +101.5% |
-| E · 동작 직후 요청 | 93.75% | 2,110,554 | $0.876 | 192 | A 대비 +43.3% |
-| A′ · 연속 동작 후 전체 전달 | 미측정 | 미측정 | 미측정 | 86 | A 대비 −35.8% |
-| F · 연속 동작 후 선택 관측 | 미측정 | 미측정 | 미측정 | 144 | E 대비 −25.0% |
+2026년 12월 24일, GPT-6.2 Astra(xhigh)가 MuJoCo 센서 입력을 보고 A′·F 각 16회를 직접 수행했다. A·C·E는 기존 48회의 사용량과 판정을 유지했다. 기존 실험은 연구실 R4 그리퍼, 후속 실험은 공개 근사 형상을 사용했다. 두 실험은 실행 시기와 로봇의 외형이 달라 비교 결과를 해석할 때 주의가 필요하다.
 
-공개 그리퍼로 기존 명령을 재생한 80회에서 A와 A′, E와 F의 최종 로봇 상태와 판정은 각각 16/16쌍 일치했다. 기존 행동을 미리 알고 묶은 결과다. 실제 모델이 중간 관측 없이 어떤 행동을 정할지, 토큰과 비용이 얼마나 달라질지는 새 실행에서 측정한다.
+| 관측 방식 | 성공 | 모델 호출 | 평균 토큰/호출 | 실측 총 토큰 | A 대비 | 성공당 환산액 |
+|---|---:|---:|---:|---:|---:|---:|
+| A · 전체 전달 | 15/16 (93.75%) | 134 | 12,444 | **1,667,533** | 기준 | $0.638 |
+| C · 별도 요청 | 15/16 (93.75%) | 270 | 10,499 | 2,834,714 | +69.99% | $0.930 |
+| E · 동작 직후 요청 | 15/16 (93.75%) | 192 | 10,992 | 2,110,554 | +26.57% | $0.876 |
+| A′ · 연속 동작 후 전체 전달 | **16/16 (100%)** | 146 | 12,050 | 1,759,275 | +5.50% | $0.610 |
+| F · 연속 동작 후 선택 관측 | 15/16 (93.75%) | 179 | 10,440 | 1,868,740 | +12.07% | **$0.596** |
 
-**토큰 계산 예시.** 묶음마다 첫 입력만 남기고 기존 출력을 전부 유지하면 A′는 1,077,819토큰, F는 1,581,989토큰이다. 이 가정에서 F는 A보다 5.13% 적지만 A′보다 46.78% 많다. [계산 가정과 한계](experiments/keypose-study/README.ko.md#토큰-계산-예시) · [장면별 계산](experiments/keypose-study/token-scenario.csv)
+**선택 관측은 전체 토큰을 줄였을까?** F는 기존 E보다 241,814토큰(11.46%) 적게 썼고, A보다 201,207토큰(12.07%) 많이 썼다. 같은 후속 실험에서 F는 A′보다 호출당 평균 토큰이 13.36% 적었지만 모델 호출이 33회 더 필요해 총 토큰은 6.22% 늘었다.
 
-[다섯 조건 집계](experiments/keypose-study/results.csv) · [과제별 비교](experiments/keypose-study/by-task.csv) · [재생 원장](experiments/keypose-study/replay.csv) · [80회 배정표](experiments/keypose-study/assignments.csv) · [실행 및 재현](experiments/keypose-study/README.ko.md)
+**총 토큰과 비용은 어떻게 달랐을까?** 총 토큰은 모든 호출의 입력과 출력을 더한 값이다. 캐시 입력도 포함한다. F의 캐시 입력 비율은 55.07%로 A의 40.84%보다 높았다. 기존 API 단가를 적용했을 때 F의 성공당 환산액은 A보다 6.52% 낮았다. 실제 사용은 ChatGPT 구독을 통해 이루어졌다.
 
-저장소를 받은 뒤 [결과 화면](docs/keypose-study/results.html), [16개 장면 재생](docs/keypose-study/replay.html), [캔 파지 검증](docs/keypose-study/index.html)을 브라우저에서 열 수 있다. [원본 저장소](https://github.com/jhyeong687/so101-sensing-cost/tree/886d501dd85953917dff911a8caff4893dd3cbd2)의 논문과 기록은 기존 세 조건을 다룬다.
+**기존 명령을 묶어 재생한 별도 검증**에서는 A의 환경 명령이 134개에서 86개로, E는 192개에서 144개로 줄었다. 기존 행동을 미리 알고 묶은 수치다. 모델이 직접 계획한 후속 실험의 실제 호출 수는 A′ 146회, F 179회였다. [재생 검증](experiments/keypose-study/replay.csv) · [실측 전 가정 계산](experiments/keypose-study/README.ko.md#토큰-계산-예시)
+
+[전체 집계](experiments/keypose-study/results.csv) · [과제별 집계](experiments/keypose-study/by-task.csv) · [장면별 80회 기록](experiments/keypose-study/keypose-episodes.csv) · [조건별 증감률](experiments/keypose-study/comparisons.csv) · [연속 동작 사용 횟수](experiments/keypose-study/sequences.csv)
+
+저장소를 내려받아 [결과 화면](docs/keypose-study/results.html) 또는 [A′·F의 호출별 동작](docs/keypose-study/actions.html)을 브라우저에서 열면 된다. 재생 화면에서 과제와 시드를 고른 뒤 A′와 F를 전환하면 명령, 동작 직후 화면, 사용 토큰을 확인할 수 있다. [원본 저장소](https://github.com/jhyeong687/so101-sensing-cost/tree/886d501dd85953917dff911a8caff4893dd3cbd2)의 논문과 영상은 기존 세 조건을 다룬다.
 
 ## 네 장면 파일럿
 
