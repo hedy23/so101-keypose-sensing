@@ -124,9 +124,12 @@ def main():
     if not args.live:
         print("Plan only. No model requests.")
         return
-    login = subprocess.run(["codex", "login", "status"], capture_output=True, text=True, check=True)
-    if "using ChatGPT" not in login.stdout + login.stderr:
-        parser.error("This study requires a Codex CLI ChatGPT login")
+    try:
+        login = subprocess.run(["codex", "login", "status"], capture_output=True, text=True)
+    except FileNotFoundError:
+        parser.error("Codex CLI is not on PATH. Install it or add its bin directory, then run codex login.")
+    if login.returncode or "using ChatGPT" not in login.stdout + login.stderr:
+        parser.error("Run codex login with ChatGPT, then check codex login status. No model requests sent.")
     root = run_root(args.mode)
     root.mkdir(exist_ok=True, parents=True)
     with (root / "run.lock").open("a") as lock:
