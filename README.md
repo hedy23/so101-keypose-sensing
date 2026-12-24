@@ -14,6 +14,31 @@ Sensor Skillbook은 이동·그리퍼 제어와 센서 데이터 요청을 연�
 
 [F의 네 번째 호출 보기](https://hedy23.github.io/so101-keypose-sensing/?case=2026156003-F&call=4#astra-runs)에서 모델은 목표 자세 두 개를 한 번에 지시하고, 동작 후 손목 카메라와 양손 촉각만 요청했다. 같은 장면에서 **A·C·E·A′·F** 버튼을 바꾸면 영상과 모델 입력, 명령, 사용 토큰을 비교할 수 있다.
 
+## E와 F는 언제 다시 판단할까?
+
+E와 F는 모두 동작을 마친 뒤 받을 센서를 선택할 수 있다. **E는 동작마다 모델이 다시 판단한다. F는 다음 관측이 필요할 때까지 최대 세 목표 자세를 한 번에 지시할 수 있다.** 아래는 그리퍼를 벌린 뒤 캔 쪽으로 이동하는 두 동작을 같은 순서로 지시한다고 가정한 예다.
+
+```mermaid
+flowchart TD
+    S["그리퍼를 벌린 뒤 캔 쪽으로 이동"] --> E1["E · 모델 판단 ①<br/>그리퍼 벌리기 지시"]
+    S --> F1["F · 모델 판단 ①<br/>벌리기와 이동을 함께 지시"]
+    E1 --> E2["그리퍼를 벌리고 상태 반환"]
+    E2 --> E3["E · 모델 판단 ②<br/>이동할 위치 결정"]
+    E3 --> E4["이동 후 선택한 센서 전달"]
+    F1 --> F2["그리퍼 벌리기"]
+    F2 -->|"모델 재호출 없이"| F3["이동 후 선택한 센서 전달"]
+    E4 --> N["결과를 보고 다음 행동 판단"]
+    F3 --> N
+    style E3 fill:#ffe6af,color:#382600,stroke:#b27400
+    style F1 fill:#ccf2dd,color:#133d27,stroke:#298252
+```
+
+[SOLVE §3.2](https://arxiv.org/html/2611.34750v1)에서 여러 목표 자세를 순서대로 실행한 뒤 결과를 보고 다시 계획하는 방식을 가져왔다. SOLVE는 최대 다섯 자세를 지정한다. 여기서는 SO-ARM101의 5축 제어에 맞춰 상한을 세 개로 두고 E의 선택 관측을 유지했다. F도 도중에 접촉을 확인해야 한다면 한 동작만 지시할 수 있다.
+
+**실제 영상에서 비교하기**　따뜻한 통을 들어 옮기는 장면(`2026156201`)에서 E는 [7번째 호출로 들어 올린 뒤](https://hedy23.github.io/so101-keypose-sensing/?case=2026156201-E&call=7#astra-runs) 센서를 확인하고 [8번째 호출로 옆으로 옮겼다](https://hedy23.github.io/so101-keypose-sensing/?case=2026156201-E&call=8#astra-runs). F는 [9번째 호출에서 두 동작을 함께 지시했다](https://hedy23.github.io/so101-keypose-sensing/?case=2026156201-F&call=9#astra-runs). 이 구간은 F가 한 번 덜 호출했지만 장면 전체에서는 E가 11회, F가 12회였다.
+
+[두 방식의 흐름도와 영상](https://hedy23.github.io/so101-keypose-sensing/#ef-flow) · [F의 관측·실행·오류 처리 과정](experiments/keypose-study/README.ko.md#f의-판단과-실행-흐름) · [연속 동작 코드](environment/keypose_sequence.py)
+
 ## 기존 16개 장면의 본실험
 
 네 과제의 같은 16개 장면을 세 관측 방식으로 실행했다. 세 조건은 각각 15/16회 성공했다. 전체 센서 전달, 별도 요청, 동작에 묶은 요청에서 모델 판단 횟수는 각각 134회, 270회, 192회였다. 실패한 실행까지 포함한 성공 한 건당 API 단가 환산액은 각각 $0.638, $0.930, $0.876이었다. [실험 설계와 기록](experiments/2026-12-05/README.ko.md) · [48회 실행 원장](experiments/2026-12-05/subscription-study/episodes.csv)
