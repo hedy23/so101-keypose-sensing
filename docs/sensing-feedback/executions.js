@@ -78,17 +78,21 @@ async function showAstraExecutions() {
       button.setAttribute("aria-pressed", r === row);
       button.disabled = !r;
       const title = document.createElement("b"), detail = document.createElement("span");
-      title.textContent = armName(button.value) + " · " + arms[button.value];
+      const method = document.createElement("span");
+      method.className = "arm-method";
+      method.textContent = arms[button.value];
+      title.append(armName(button.value), method);
+      const fullName = armName(button.value) + " · " + arms[button.value];
       if (!r) {
         detail.textContent = "기록 없음";
-        button.removeAttribute("aria-label");
+        button.setAttribute("aria-label", fullName + " 기록 없음");
         button.replaceChildren(title, detail);
         continue;
       }
       const cost = document.createElement("small");
       cost.textContent = r.estimated_usd == null ? "미확인" : "$" + Number(r.estimated_usd).toFixed(3);
       detail.append(outcomes[r.status] + " · " + r.calls + "회", cost);
-      button.setAttribute("aria-label", [title.textContent, outcomes[r.status], "호출 " + r.calls + "회", "환산액 " + cost.textContent].join(" "));
+      button.setAttribute("aria-label", [fullName, outcomes[r.status], "호출 " + r.calls + "회", "환산액 " + cost.textContent].join(" "));
       button.replaceChildren(title,detail);
     }
     el("run-method").textContent = methods[row.arm];
