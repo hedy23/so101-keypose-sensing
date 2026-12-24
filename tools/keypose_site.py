@@ -34,8 +34,16 @@ def comparison(group):
         base = group[ref]["total_tokens"]
         return f'{(group[arm]["total_tokens"] - base) / base:+.1%}' if base else "—"
 
-    headers = ("조건", "성공 / 배정", "모델 호출", "입력 토큰", "출력 토큰", "총 토큰", "A 대비 총 토큰", "성공당 환산액")
-    head = "".join(f'<th scope="col">{name}</th>' for name in headers)
+    def heading(scope, full, short):
+        if full == short:
+            return f'<th scope="{scope}">{full}</th>'
+        return (f'<th scope="{scope}" aria-label="{full}" title="{full}">'
+                f'<span class="long-label">{full}</span><span class="short-label">{short}</span></th>')
+
+    headers = (("조건", "조건"), ("성공 / 배정", "성공"), ("모델 호출", "호출"),
+               ("입력 토큰", "입력"), ("출력 토큰", "출력"), ("총 토큰", "총 토큰"),
+               ("A 대비 총 토큰", "A 대비"), ("성공당 환산액", "성공당 $"))
+    head = "".join(heading("col", *labels) for labels in headers)
     body = []
     for arm, label in NAMES.items():
         r = group[arm]
@@ -43,7 +51,8 @@ def comparison(group):
         cells = (f'{r["success"]} / 16', f'{r["calls"]:,}', f'{r["input_tokens"]:,}', f'{r["output_tokens"]:,}',
                  f'<strong>{r["total_tokens"]:,}</strong>', "기준" if arm == "A" else difference(arm, "A"),
                  "—" if price is None else f"${price:.3f}")
-        body.append(f'<tr><th scope="row">{label}</th>' + "".join(f"<td>{v}</td>" for v in cells) + "</tr>")
+        name = heading("row", label, label.split(" · ")[0])
+        body.append(f"<tr>{name}" + "".join(f"<td>{v}</td>" for v in cells) + "</tr>")
     return f"""{SECTION}
 <h3 id="keypose-results-title">연속 동작을 계획하면 총 토큰은 얼마나 달라질까?</h3>
 <p>기존 16개 장면에서 모델이 한 번에 최대 세 개의 목표 자세를 정하도록 했다. 마지막 동작이 끝나면 A′는 전체 센서를, F는 미리 선택한 센서를 받는다. 두 조건 모두 중간에 관측이 필요하면 한 동작만 지시할 수 있다.</p>
