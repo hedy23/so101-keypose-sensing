@@ -7,7 +7,7 @@ import tempfile
 from unittest import TestCase, main
 from unittest.mock import patch
 
-from keypose_plan import SOURCE, ROOT, plan
+from keypose_plan import ARMS, SOURCE, ROOT, plan
 from run_keypose_study import register, remaining, run_scene
 from run_astra_study import Astra, decision_contract
 from run_registered_astra import episode_key
