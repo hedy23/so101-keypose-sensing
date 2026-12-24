@@ -19,7 +19,8 @@ FPS=25
 
 @lru_cache(maxsize=10)
 def font(size):
-    for path in ['/System/Library/Fonts/AppleSDGothicNeo.ttc','/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc']:
+    for path in ['/System/Library/Fonts/AppleSDGothicNeo.ttc','/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+                 'C:/Windows/Fonts/malgun.ttf']:
         if Path(path).exists():
             return ImageFont.truetype(path,size)
     raise RuntimeError('Install a Korean font to render the films.')

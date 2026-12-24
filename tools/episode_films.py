@@ -105,7 +105,9 @@ class EpisodeFilm:
         image = Image.new("RGB",(WIDTH,HEIGHT),"#101512")
         draw = ImageDraw.Draw(image)
         text(draw,20,9,NAMES[self.task],28)
-        condition = {"A":"전체 센서", "C":"단계별 선택", "E":"동작 직후 선택 관측"}.get(self.case[-1],self.case[-1])
+        arm = self.case.rsplit("-", 1)[-1]
+        condition = {"A":"전체 센서", "C":"단계별 선택", "E":"동작 직후 선택 관측",
+                     "AP":"A′ · 연속 동작과 전체 관측", "F":"F · 연속 동작과 선택 관측"}.get(arm,arm)
         text(draw,250,15,f"{condition}   ·   {self.case}",19,"#b7c4b9")
         text(draw,925,14,f"MuJoCo   {b.data.time:05.2f} s",20,"#bbea88")
         target,eye,lens = VIEWS[VIEW[self.task]][0]
