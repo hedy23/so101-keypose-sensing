@@ -267,10 +267,11 @@ p + p, p + details, details + p { margin-top: .85rem; }
 #run-tasks button { padding:.55rem 0; border:0; border-bottom:2px solid transparent; font-size:1rem; background:none; color:#b7c4ba; font-weight:600; }
 #run-tasks button[aria-pressed=true] { color:var(--lime); border-color:currentColor; }
 #run-tasks button:hover { color:white; }
-#run-arms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:.7rem 0 .45rem; gap:.55rem; }
-#run-arms button { display:grid; grid-template-columns:auto auto; justify-content:space-between; align-items:baseline; gap:.25rem; text-align:left; border:1px solid var(--rule); padding:.7rem .85rem; color:#d4ded6; background:#161c19; --shade:var(--all); }
+#run-arms { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:.7rem 0 .45rem; gap:.55rem; }
+#run-arms button { display:grid; grid-template-columns:1fr; align-items:baseline; gap:.25rem; text-align:left; border:1px solid var(--rule); padding:.62rem .7rem; color:#d4ded6; background:#161c19; --shade:var(--all); }
 #run-arms button[value=C] { --shade:var(--separate); }
-#run-arms button[value=E] { --shade:var(--after); }
+#run-arms button[value=E],#run-arms button[value=F] { --shade:var(--after); }
+#run-arms button:disabled { opacity:.52; cursor:default; }
 #run-arms button[aria-pressed=true],#run-arms button:hover { border-color:var(--shade); background:color-mix(in srgb,var(--shade) 9%,#111613); }
 #run-arms button[aria-pressed=true] b { color:var(--shade); }
 #run-arms b { font-size:1rem; }
@@ -303,8 +304,10 @@ p + p, p + details, details + p { margin-top: .85rem; }
 #cohort-player #cohort-command { font-size:.82rem; color:#b5c3bb; margin:0; }
 #cohort-player .trace-help { margin-top:1rem; }
 #cohort-player .result-block .table-viewport { overflow-anchor:none; }
-@media(max-width:1350px) {
-  #run-arms button { grid-template-columns:1fr; }
+@media(max-width:925px) {
+  #run-arms { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  #run-arms button { grid-column:span 2; }
+  #run-arms button[value=AP],#run-arms button[value=F] { grid-column:span 3; }
 }
 @media(max-width:1100px) {
   #cohort-player .cohort-layout { grid-template-columns:minmax(0,1.3fr) minmax(325px,1fr); }
