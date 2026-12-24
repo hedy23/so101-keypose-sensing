@@ -6,7 +6,7 @@
 
 Sensor Skillbook은 로봇의 조작 명령과 센서 요청을 연결한다. A는 센서 7종을 자동으로 받고, C는 필요한 센서를 따로 요청하고, E는 동작이 끝날 때 받을 센서를 미리 고를 수 있다. A′와 F는 각각 A와 E의 관측 방식을 유지하면서 한 번에 최대 세 목표 자세를 계획할 수 있다.
 
-새 실험의 기본 모델은 **GPT-6.3 Astra (xhigh)**다. 아래 영상과 표는 GPT-6.2 Astra로 측정한 80회 기록이다. [실행 설정과 재현 방법](experiments/keypose-study/README.ko.md)
+새 실험은 **GPT-6.3 Astra** 모델과 xhigh 추론 강도를 기본으로 사용한다. 아래 영상과 표는 GPT-6.2 Astra로 측정한 80회 기록이다. [실행 설정과 재현 방법](experiments/keypose-study/README.ko.md)
 
 [통합 프로젝트 페이지](https://hedy23.github.io/so101-keypose-sensing/) · [80개 로봇 실행 영상과 모델 입력](https://hedy23.github.io/so101-keypose-sensing/#astra-runs) · [다섯 조건 실측표](https://hedy23.github.io/so101-keypose-sensing/keypose-study/results.html) · [센서 실험실](https://hedy23.github.io/so101-keypose-sensing/#field-study) · [원본 페이지](https://jhyeong687.github.io/so101-sensing-cost/) · [원 논문 PDF](https://jhyeong687.github.io/so101-sensing-cost/sensing-feedback/When-a-Robot-Needs-to-Sense.pdf)
 
@@ -48,6 +48,8 @@ flowchart TD
 [그래프에서 한 장면 고르기](https://hedy23.github.io/so101-keypose-sensing/#paired-scenes) · [가열 시험지 다섯 영상 동시 재생](https://hedy23.github.io/so101-keypose-sensing/#timing-film) · [다섯 조건의 센서 입력 횟수](https://hedy23.github.io/so101-keypose-sensing/#channel-totals)
 
 따뜻한 통을 옮긴 F의 [장면 1/2](https://hedy23.github.io/so101-keypose-sensing/?case=2026156200-F#astra-runs)는 두 통에 회색 패치가 붙어 있어 열화상을 별도로 두 번 요청했다. [장면 2/2](https://hedy23.github.io/so101-keypose-sensing/?case=2026156201-F#astra-runs)는 따뜻한 통에 주황색 패치가 붙어 있었고 열화상 없이 실행했다. 두 장면 모두 성공했다. 모델 호출은 16회에서 12회로 줄었고 총 토큰은 166,373개에서 127,350개로 23.46% 줄었다. 통의 간격과 위치도 달라 표시의 효과만 분리할 수는 없다.
+
+[따뜻한 통 1/2의 첫 번째 판단](https://hedy23.github.io/so101-keypose-sensing/?case=2026156200-F&call=1#astra-runs)에서 시작해 호출 번호를 누르면 해당 시점으로 이동한다. 영상은 연구자 시점이고, ‘Astra가 받은 입력’에서 모델이 볼 수 있었던 센서를 확인한다. 초록색은 이번 판단에 새로 전달한 표본, 파란색은 이전 표본이다. [열화상 요청](https://hedy23.github.io/so101-keypose-sensing/?case=2026156200-F&call=2#astra-runs)과 [연속 동작 중단](https://hedy23.github.io/so101-keypose-sensing/?case=2026156200-F&call=14#astra-runs)을 차례로 누르면 관측 요청과 실제 동작의 차이를 볼 수 있다.
 
 ### 기존 실험과 후속 실험
 
