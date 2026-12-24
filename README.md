@@ -4,7 +4,9 @@
 
 **로봇이 조작할 때, 어떤 센서 데이터를 언제 받아야 할까?**
 
-Sensor Skillbook은 이동·그리퍼 제어와 센서 데이터 요청을 연결하는 실험 인터페이스다. MuJoCo에서 같은 모델과 조작 명령을 두고 데이터가 돌아오는 세 가지 방식을 비교했다. 일곱 센서를 자동으로 전달하거나(A), 필요한 채널의 데이터를 별도 요청으로 받거나(C), 이동 명령과 함께 요청해 동작 직후 데이터를 받는다(E).
+Sensor Skillbook은 로봇의 조작 명령과 센서 요청을 연결한다. A는 센서 7종을 자동으로 받고, C는 필요한 센서를 따로 요청하고, E는 동작이 끝날 때 받을 센서를 미리 고를 수 있다. A′와 F는 각각 A와 E의 관측 방식을 유지하면서 한 번에 최대 세 목표 자세를 계획할 수 있다.
+
+새 실험의 기본 모델은 **GPT-6.3 Astra (xhigh)**다. 아래 영상과 표는 GPT-6.2 Astra로 측정한 80회 기록이다. [실행 설정과 재현 방법](experiments/keypose-study/README.ko.md)
 
 [통합 프로젝트 페이지](https://hedy23.github.io/so101-keypose-sensing/) · [80개 로봇 실행 영상과 모델 입력](https://hedy23.github.io/so101-keypose-sensing/#astra-runs) · [다섯 조건 실측표](https://hedy23.github.io/so101-keypose-sensing/keypose-study/results.html) · [센서 실험실](https://hedy23.github.io/so101-keypose-sensing/#field-study) · [원본 페이지](https://jhyeong687.github.io/so101-sensing-cost/) · [원 논문 PDF](https://jhyeong687.github.io/so101-sensing-cost/sensing-feedback/When-a-Robot-Needs-to-Sense.pdf)
 
@@ -39,9 +41,17 @@ flowchart TD
 
 [두 방식의 흐름도와 영상](https://hedy23.github.io/so101-keypose-sensing/#ef-flow) · [F의 관측·실행·오류 처리 과정](experiments/keypose-study/README.ko.md#f의-판단과-실행-흐름) · [연속 동작 코드](environment/keypose_sequence.py)
 
-## 기존 16개 장면의 본실험
+## 16개 장면에서 다섯 조건 비교
 
-네 과제의 같은 16개 장면을 세 관측 방식으로 실행했다. 세 조건은 각각 15/16회 성공했다. 전체 센서 전달, 별도 요청, 동작에 묶은 요청에서 모델 판단 횟수는 각각 134회, 270회, 192회였다. 실패한 실행까지 포함한 성공 한 건당 API 단가 환산액은 각각 $0.638, $0.930, $0.876이었다. [실험 설계와 기록](experiments/2026-12-05/README.ko.md) · [48회 실행 원장](experiments/2026-12-05/subscription-study/episodes.csv)
+[![A·C·E·A′·F의 장면별 모델 호출 수와 API 단가 환산액](docs/sensing-feedback/keypose-comparison.svg)](https://hedy23.github.io/so101-keypose-sensing/#paired-scenes)
+
+[그래프에서 한 장면 고르기](https://hedy23.github.io/so101-keypose-sensing/#paired-scenes) · [가열 시험지 다섯 영상 동시 재생](https://hedy23.github.io/so101-keypose-sensing/#timing-film) · [다섯 조건의 센서 입력 횟수](https://hedy23.github.io/so101-keypose-sensing/#channel-totals)
+
+따뜻한 통을 옮긴 F의 [장면 1/2](https://hedy23.github.io/so101-keypose-sensing/?case=2026156200-F#astra-runs)는 두 통에 회색 패치가 붙어 있어 열화상을 별도로 두 번 요청했다. [장면 2/2](https://hedy23.github.io/so101-keypose-sensing/?case=2026156201-F#astra-runs)는 따뜻한 통에 주황색 패치가 붙어 있었고 열화상 없이 실행했다. 두 장면 모두 성공했다. 모델 호출은 16회에서 12회로 줄었고 총 토큰은 166,373개에서 127,350개로 23.46% 줄었다. 통의 간격과 위치도 달라 표시의 효과만 분리할 수는 없다.
+
+### 기존 실험과 후속 실험
+
+네 과제의 같은 16개 장면에서 A·C·E·A′·F를 비교했다. A′는 16회, 나머지 조건은 각각 15회 성공했다. 실패한 실행도 포함해 총 환산액을 성공 횟수로 나누면 F가 성공 한 건당 $0.596으로 가장 낮았다. [기존 실험 설계](experiments/2026-12-05/README.ko.md) · [80회 실행 원장](experiments/keypose-study/keypose-episodes.csv)
 
 ## 같은 16개 장면에서 동작을 묶으면 어떻게 달라질까?
 
@@ -79,7 +89,7 @@ flowchart TD
 
 ## 현재 공개된 것
 
-새 장면, 5축 엔드이펙터 IK, 이동·그리퍼 명령과 센서 데이터 요청을 받는 인터페이스, 완료 판정기, 실제 CAD에서 렌더한 그리퍼, 센서 시운전 기록을 제공한다. 페이지에서는 동일 시점의 RGB·깊이·촉각·열화상·소리를 함께 재생하고 원본을 받을 수 있다. 공개 기록은 MuJoCo 계측이다. 네 과제에서 실제 GPT-6.2 Astra xhigh의 판단을 실행하며, 입력·응답·물리 판정과 구독 영수증의 API 단가 환산을 기록한다. [과제별 실험 원자료와 재현](experiments/2026-12-02/README.md)
+새 장면, 5축 엔드이펙터 IK, 이동·그리퍼 명령과 센서 데이터 요청을 받는 인터페이스, 완료 판정기, 실제 CAD에서 렌더한 그리퍼, 센서 시운전 기록을 제공한다. 페이지에서는 동일 시점의 RGB·깊이·촉각·열화상·소리를 함께 재생하고 원본을 받을 수 있다. 공개 기록은 MuJoCo 계측이다. 공개된 네 과제에서는 GPT-6.2 Astra xhigh의 판단을 실행했으며, 입력·응답·물리 판정과 구독 영수증의 API 단가 환산을 기록한다. [과제별 실험 원자료와 재현](experiments/2026-12-02/README.md)
 
 | 자료 | 내용 |
 |---|---|
