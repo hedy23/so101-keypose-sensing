@@ -1,6 +1,6 @@
-task,arm,source,calls,input_tokens,output_tokens,episodes,success,total_tokens,success_pct,estimated_usd,estimated_usd_per_success,replay_episodes,replay_success,replay_success_pct,replay_requests,replay_reference,replay_request_change_pct,replay_rejected,physics_matches,calls_vs_A_pct,total_tokens_vs_A_pct,estimated_usd_per_success_vs_A_pct
-all,A,historical-2026-12-05,134,1627477,40056,16,15,1667533,93.75,9.5703056,0.6380203733333333333333333333,16,15,93.75,134,,,20,,0.0,0.0,0.0000
-all,C,historical-2026-12-05,270,2770939,63775,16,15,2834714,93.75,13.9496160,0.9299744,16,15,93.75,270,,,29,,101.4925,69.9945,45.7594
-all,E,historical-2026-12-05,192,2050990,59564,16,15,2110554,93.75,13.1453216,0.8763547733333333333333333333,16,15,93.75,192,,,21,,43.2836,26.5675,37.3553
-all,AP,unmeasured,,,,,,,,,,16,15,93.75,86,A,-35.8209,20,16,,,
-all,F,unmeasured,,,,,,,,,,16,15,93.75,144,E,-25.0,21,16,,,
+task,arm,source,episodes,success,calls,input_tokens,output_tokens,total_tokens,success_pct,tokens_per_call,tokens_per_success,estimated_usd,estimated_usd_per_success,replay_episodes,replay_success,replay_success_pct,replay_requests,replay_reference,replay_request_change_pct,replay_rejected,physics_matches,calls_vs_A_pct,total_tokens_vs_A_pct,estimated_usd_per_success_vs_A_pct,geometry_profile
+all,A,historical-2026-12-05,16,15,134,1627477,40056,1667533,93.75,12444.28,111168.87,9.5703056,0.6380203733333333333333333333,16,15,93.75,134,,,20,,0.0,0.0,0.0000,R4
+all,C,historical-2026-12-05,16,15,270,2770939,63775,2834714,93.75,10498.94,188980.93,13.9496160,0.9299744,16,15,93.75,270,,,29,,101.4925,69.9945,45.7594,R4
+all,E,historical-2026-12-05,16,15,192,2050990,59564,2110554,93.75,10992.47,140703.6,13.1453216,0.8763547733333333333333333333,16,15,93.75,192,,,21,,43.2836,26.5675,37.3553,R4
+all,AP,new,16,16,146,1709445,49830,1759275,100.0,12049.83,109954.69,9.7580272,0.6098767,16,15,93.75,86,A,-35.8209,20,16,8.9552,5.5017,-4.4111,public-schematic
+all,F,new,16,15,179,1818494,50246,1868740,93.75,10439.89,124582.67,8.9466048,0.59644032,16,15,93.75,144,E,-25.0,21,16,33.5821,12.0661,-6.5170,public-schematic

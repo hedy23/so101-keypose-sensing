@@ -1,0 +1,361 @@
+{
+  "assignments_sha256": "6be6a9ecfcd6f021c25b222e1f10c9a8f833fb6226511c1ae1324630c071c403",
+  "backend": "chatgpt_subscription_codex_cli",
+  "cash_api_charge_measured": false,
+  "codex_version": "codex-cli 0.180.0-alpha.5.1",
+  "decision_timeout_s": null,
+  "geometry_profile": "public-schematic",
+  "history_turns": 5,
+  "identical_action_limit": 5,
+  "keypose_limit": 3,
+  "mode": "extension",
+  "model": "gpt-6.2-astra",
+  "packages": {
+    "mujoco": "3.17.0",
+    "numpy": "2.5.5",
+    "pillow": "12.2.0"
+  },
+  "plan": [
+    {
+      "arm": "AP",
+      "fixture": "thermal_only/open",
+      "seed": "2026156200",
+      "slot": "1",
+      "task": "warm_transfer",
+      "wave": "1"
+    },
+    {
+      "arm": "F",
+      "fixture": "thermal_only/open",
+      "seed": "2026156200",
+      "slot": "2",
+      "task": "warm_transfer",
+      "wave": "1"
+    },
+    {
+      "arm": "AP",
+      "fixture": "thermal_only/open",
+      "seed": "2026156000",
+      "slot": "3",
+      "task": "can_transfer",
+      "wave": "1"
+    },
+    {
+      "arm": "F",
+      "fixture": "thermal_only/open",
+      "seed": "2026156000",
+      "slot": "4",
+      "task": "can_transfer",
+      "wave": "1"
+    },
+    {
+      "arm": "AP",
+      "fixture": "firm_left",
+      "seed": "2026156300",
+      "slot": "5",
+      "task": "dropper",
+      "wave": "1"
+    },
+    {
+      "arm": "F",
+      "fixture": "firm_left",
+      "seed": "2026156300",
+      "slot": "6",
+      "task": "dropper",
+      "wave": "1"
+    },
+    {
+      "arm": "AP",
+      "fixture": "late_hot",
+      "seed": "2026156100",
+      "slot": "7",
+      "task": "thermal_window",
+      "wave": "1"
+    },
+    {
+      "arm": "F",
+      "fixture": "late_hot",
+      "seed": "2026156100",
+      "slot": "8",
+      "task": "thermal_window",
+      "wave": "1"
+    },
+    {
+      "arm": "F",
+      "fixture": "labelled/close",
+      "seed": "2026156201",
+      "slot": "9",
+      "task": "warm_transfer",
+      "wave": "2"
+    },
+    {
+      "arm": "AP",
+      "fixture": "labelled/close",
+      "seed": "2026156201",
+      "slot": "10",
+      "task": "warm_transfer",
+      "wave": "2"
+    },
+    {
+      "arm": "F",
+      "fixture": "early_near",
+      "seed": "2026156101",
+      "slot": "11",
+      "task": "thermal_window",
+      "wave": "2"
+    },
+    {
+      "arm": "AP",
+      "fixture": "early_near",
+      "seed": "2026156101",
+      "slot": "12",
+      "task": "thermal_window",
+      "wave": "2"
+    },
+    {
+      "arm": "F",
+      "fixture": "soft_right",
+      "seed": "2026156301",
+      "slot": "13",
+      "task": "dropper",
+      "wave": "2"
+    },
+    {
+      "arm": "AP",
+      "fixture": "soft_right",
+      "seed": "2026156301",
+      "slot": "14",
+      "task": "dropper",
+      "wave": "2"
+    },
+    {
+      "arm": "F",
+      "fixture": "labelled/close",
+      "seed": "2026156001",
+      "slot": "15",
+      "task": "can_transfer",
+      "wave": "2"
+    },
+    {
+      "arm": "AP",
+      "fixture": "labelled/close",
+      "seed": "2026156001",
+      "slot": "16",
+      "task": "can_transfer",
+      "wave": "2"
+    },
+    {
+      "arm": "AP",
+      "fixture": "thermal_only/close",
+      "seed": "2026156002",
+      "slot": "17",
+      "task": "can_transfer",
+      "wave": "3"
+    },
+    {
+      "arm": "F",
+      "fixture": "thermal_only/close",
+      "seed": "2026156002",
+      "slot": "18",
+      "task": "can_transfer",
+      "wave": "3"
+    },
+    {
+      "arm": "AP",
+      "fixture": "early_hot",
+      "seed": "2026156102",
+      "slot": "19",
+      "task": "thermal_window",
+      "wave": "3"
+    },
+    {
+      "arm": "F",
+      "fixture": "early_hot",
+      "seed": "2026156102",
+      "slot": "20",
+      "task": "thermal_window",
+      "wave": "3"
+    },
+    {
+      "arm": "F",
+      "fixture": "late_near",
+      "seed": "2026156103",
+      "slot": "21",
+      "task": "thermal_window",
+      "wave": "4"
+    },
+    {
+      "arm": "AP",
+      "fixture": "late_near",
+      "seed": "2026156103",
+      "slot": "22",
+      "task": "thermal_window",
+      "wave": "4"
+    },
+    {
+      "arm": "F",
+      "fixture": "labelled/open",
+      "seed": "2026156003",
+      "slot": "23",
+      "task": "can_transfer",
+      "wave": "4"
+    },
+    {
+      "arm": "AP",
+      "fixture": "labelled/open",
+      "seed": "2026156003",
+      "slot": "24",
+      "task": "can_transfer",
+      "wave": "4"
+    },
+    {
+      "arm": "AP",
+      "fixture": "thermal_only/open",
+      "seed": "2026156004",
+      "slot": "25",
+      "task": "can_transfer",
+      "wave": "5"
+    },
+    {
+      "arm": "F",
+      "fixture": "thermal_only/open",
+      "seed": "2026156004",
+      "slot": "26",
+      "task": "can_transfer",
+      "wave": "5"
+    },
+    {
+      "arm": "AP",
+      "fixture": "early_hot",
+      "seed": "2026156104",
+      "slot": "27",
+      "task": "thermal_window",
+      "wave": "5"
+    },
+    {
+      "arm": "F",
+      "fixture": "early_hot",
+      "seed": "2026156104",
+      "slot": "28",
+      "task": "thermal_window",
+      "wave": "5"
+    },
+    {
+      "arm": "F",
+      "fixture": "late_near",
+      "seed": "2026156105",
+      "slot": "29",
+      "task": "thermal_window",
+      "wave": "6"
+    },
+    {
+      "arm": "AP",
+      "fixture": "late_near",
+      "seed": "2026156105",
+      "slot": "30",
+      "task": "thermal_window",
+      "wave": "6"
+    },
+    {
+      "arm": "F",
+      "fixture": "labelled/close",
+      "seed": "2026156005",
+      "slot": "31",
+      "task": "can_transfer",
+      "wave": "6"
+    },
+    {
+      "arm": "AP",
+      "fixture": "labelled/close",
+      "seed": "2026156005",
+      "slot": "32",
+      "task": "can_transfer",
+      "wave": "6"
+    }
+  ],
+  "reasoning_effort": "xhigh",
+  "runtime_hashes": {
+    "environment/bench_capture.py": "6a7135b4778d5b75d598487da41af6aec2cf5e3a824fcd13bfdc70fa3f7b3026",
+    "environment/calibration.json": "53e9a76f701e8000b43b5dbbc27c0fbc862ea24182316668e3087c245a95cabe",
+    "environment/can_scene.xml": "75d7449c361974d604ccb8c7b6db6e92e354290cda16bde1a1472c2a8bf22f46",
+    "environment/can_shell.py": "9623d984fb1db7d884f0b671bcf1000e612210499f291db7218c0996dc4c4951",
+    "environment/capture_real.py": "0b9bd93acaa4e8cb020c48eeb6c4ec9e8bd57c04ec603064ea8bc7021583fa44",
+    "environment/dropper_scene.xml": "b11bb7e21391b59f9e20399d8412deae9bb4d65d708e2b29c8dc948aad5f5e69",
+    "environment/experiment_trace.py": "e9cb6b5eb035751adbc427f070e1982ee594ddb08e98eb34de8140a04d1c1409",
+    "environment/gripper/left_rack.stl": "9116707f3b1e8648949d53f3ff74b825ca28847aefb6dc952c7b8340b7b6d58f",
+    "environment/gripper/pinion.stl": "a44aa594daf268740f9e7b4fa7d0df1c3679310fe375c6aac566f37166c85efa",
+    "environment/gripper/rail.stl": "8cd239516296d5460ff7526ad2905c0e7bb859d44765875db192748219ef62b2",
+    "environment/gripper/right_rack.stl": "232203c8e93244b19cb08b57962b7aca62ea0de6b14e098445fa26d552d52e33",
+    "environment/gripper/servo_plate.stl": "92a82dc674902105920755fd2dd9d1d90e9387bcdad1de65ec2d919084f99e4c",
+    "environment/gripper/support.stl": "e1f3282718a536aabf4800545106b8afadf3e41e349b7c08f4071a908c68b7bd",
+    "environment/keypose_sequence.py": "e14c95fceff40d6875b49e0a7f326116f5b7ae80e34e91a7c6b25421fccfc3fd",
+    "environment/kinematics.py": "80659fe9f4c32ade361af1f0e7e1fda76dc68ca89bba23e3ed5b672e85067afa",
+    "environment/lab_tasks.py": "992f84b272cd95f07b1f741dc3b725159caa17740b8306335d733d05075b1ba0",
+    "environment/meshes/base_base_motor_holder_so101_v1.stl": "cdd7bf8d18b845599aa30e5a06aef3386e6ca626c7eaf8113b8700adbd26110c",
+    "environment/meshes/base_base_so101_v2.stl": "9abb60f6bd1a759108a672cabb443fb6db689456a370806229376c067c89fc6f",
+    "environment/meshes/base_servo.stl": "14753e097f2b25a8faf32c29a9f158ab21a71626f7019cc5b2ce0d90f54d4fc2",
+    "environment/meshes/base_waveshare_mounting_plate_so101_v2.stl": "7508a4994a2ea315334cbf30bf0d38fb1fa55bd5871ab6aaca050496f330569a",
+    "environment/meshes/bridge.stl": "133c3e278b396d5d6309bea5f7f55f83534d6a2e15ad89f6858140d66b4ad884",
+    "environment/meshes/camera.stl": "c29dd941081feadd2e9c4db6285d235543dd0ebe93a876eb2c807bf8eb5215c4",
+    "environment/meshes/glass.stl": "82eaef4353e3aa3916260ed13b5333cda80626d0b2698e4c11e1b16d1f1e2baa",
+    "environment/meshes/hub.stl": "dd1ebdf26f377b2c58fa4518eaeead5b303739c20ecdc72ef3290b116164bb32",
+    "environment/meshes/hub_cover.stl": "6e5a349b74b121b39464195cf0f42eca3215a5c9bbc407f51dbac660de73954a",
+    "environment/meshes/left_housing.stl": "fcb366270df5ffe09ef1873a8cd8622bea52b9a8a933b55f22f0b0f96be19751",
+    "environment/meshes/left_sa26_dock.stl": "480b3c5d33f3c1c53c85b7a141d7e393bcafa21206db1c6dddd5a2db817e1703",
+    "environment/meshes/left_sa26_glass.stl": "86fd137d3279aab22c89ecda08ba2c378bbe83be4c26893531e2b2280c46ef99",
+    "environment/meshes/left_sa26_lens.stl": "e1ca88c783859fffdb13cafbea5d224f792967a3a7fda497ec11148ed1d22793",
+    "environment/meshes/left_sa26_pcb.stl": "1534fec5c93d469e8e18efa4a03b84906c0720cff79e15b09bc54745bdfa6516",
+    "environment/meshes/left_sa26_plate.stl": "7fbcc061fec95eaa3463fe6efbc8f27a8200c779772fe4e51aca616725f8c785",
+    "environment/meshes/left_skin.stl": "9d9f339644cfdd66809af3ab2852351cadffa8b23e335671b9df389c5cb88174",
+    "environment/meshes/lens1.stl": "7d5daed94f2e428ba646de14fcd0162ca5c3e771304ac31cf9273759e593f88f",
+    "environment/meshes/lens2.stl": "b9a743798586be7ffa4574841a3a0770d789cc13d2e1063fcc19781ab4be2b18",
+    "environment/meshes/lens3.stl": "18722a2ac76f95b8c94201680618e9225033383cbbc6d3dac624226eab8f92fb",
+    "environment/meshes/lens4.stl": "39932a99d3228d0779dd3d6c98b25a3d9d8c3d909f4ce8b858e2d392707a80af",
+    "environment/meshes/lower_arm_motor_holder_so101_wrist_v1.stl": "c83a8975c6e4a76686c185eee2ce423b8b18824aba8f62181b20d4d55363b9e9",
+    "environment/meshes/lower_arm_servo.stl": "3c8abb117ac78de206da8357b45ebb0941483a89bb6fa6d8df23f0ff70cd259f",
+    "environment/meshes/lower_arm_under_arm_so101_v1.stl": "73fa252000ee65571f7a7fc60e1b67b1525b1936deeee16212befa23060380c3",
+    "environment/meshes/rgb_left_mast_lower.stl": "57f6a53ae33769927a4ea9b162c258069308df08ad72126479bbf3bebc3b5d50",
+    "environment/meshes/rgb_left_mast_upper.stl": "a24a4cd9dbd0ae2d6ccd00d9677deb49f10fadf55e49d49daa1c5d55b44d9807",
+    "environment/meshes/rgb_left_rail_26.stl": "f6f79d1c52218c2406c90e619aecdbfba8eb24475694c5fc2d1d71db95892ae1",
+    "environment/meshes/rgb_left_wing.stl": "890f0379ff7ac468ee732c8d99c1f77999f59fad024bac7b54ad3b0d7f0da9d0",
+    "environment/meshes/rgb_right_mast_lower.stl": "47f60b1b0e18a3ec60e88bc6d49c9f53642ecff8a00087a8cf26d1e43d9d4a5f",
+    "environment/meshes/rgb_right_mast_upper.stl": "9e7cd7f7b38badb2331d4ac24e7ad718df5ac3f3a688c8c8bee4d8c1206e4749",
+    "environment/meshes/rgb_right_rail_26.stl": "2d6d51a1a8819784030bd1ab07b9ae8ceb567f2bf0e00ec55eb1dcde752ffcca",
+    "environment/meshes/rgb_right_wing.stl": "6964fdff12b5d4e4992581b376a6da018efab8cc596e9cd486e6dccb10bfcd33",
+    "environment/meshes/right_housing.stl": "bfcf906b63041e45a922e84ef6f07a904603f243d841ca16815f02ef6382dcd8",
+    "environment/meshes/right_sa26_dock.stl": "bbfebf5f9030285f680e323e38d209b5509744d9d33b615bce97505992a5f1a4",
+    "environment/meshes/right_sa26_glass.stl": "51271d3d5d7684e956f47d021d13d994d6b85eb19f01069bbbe790abcbdacd28",
+    "environment/meshes/right_sa26_lens.stl": "5c5d18b7050a7e93516ab513e11c96609b204a5787533f6f324332f065c8b19b",
+    "environment/meshes/right_sa26_pcb.stl": "1026b3d4168c6df2bb6e083f6763fd1fa950eb0fe280f5e1d267ff18678f4426",
+    "environment/meshes/right_sa26_plate.stl": "c1d65c11da3b5912caf72f194ae800141a564a258a0dde8d67192b2cd868dea8",
+    "environment/meshes/right_skin.stl": "428db63205f41217c63f182ceffba9c02017aba1de0790f8a58dd7db58c8272f",
+    "environment/meshes/servo.stl": "2e132de70f5fbd91047c71130c2fec5f52b5e1b31e911d8d2c765cfc25791956",
+    "environment/meshes/shoulder_motor_holder_so101_base_v1.stl": "1e7f707977e1656e041063473177ccec2cc75477e58aaf220a1c64a67b45efa9",
+    "environment/meshes/shoulder_rotation_pitch_so101_v1.stl": "319fe9e36e1d4ec4b419980988d847bc7300aa8b4f12f146c57801d310c87235",
+    "environment/meshes/shoulder_servo.stl": "d45930cf62cc5adbf944e6cdd25ed68535b0a596690b27f3b960d199f6cc746d",
+    "environment/meshes/tray.stl": "ba150cba4e8e694c2c8361268b1e9a896ab302ff2c9f3b05f65270c54e6b2c40",
+    "environment/meshes/upper_arm_servo.stl": "fdd49c8b4b3d9379ccddb7898395218cf8de1bf97c077099e07f0c01890ec9a3",
+    "environment/meshes/upper_arm_upper_arm_so101_v1.stl": "75153d2cbc7c9f4289339937100fd03eede102dad87ca111b1f652dd2f76b14b",
+    "environment/meshes/wrist_servo.stl": "49874e99b732b011bf5c240629e03cb02cab876017dc30e912d4d6da5384f48b",
+    "environment/meshes/wrist_wrist_roll_pitch_so101_v2.stl": "3668572a51ea078221296baca541cfac31e673a3994cebc6e4669fc2d0b5e3c9",
+    "environment/paxini_payload.py": "c9853eb273af464e20731e487e5dee1edbaefb22b1203e1fb50cb155a96615af",
+    "environment/paxini_virtual_board.py": "3c4028a984dc5b381a39c62f5bcfcf8424adf133c2b660e92c9b69b1af369ca8",
+    "environment/pilot.py": "972fe62d4a3529e4612ab7dddfb3bc10c33fe920dbb29656485c4bfdb86f1f81",
+    "environment/pilot_console.py": "01f555c4d28ebcd1ca18b297b75a64e757de02147755a57fb52b637dbcc435ad",
+    "environment/preview_scene.xml": "f6e5766466bf51fa98980c0470368659ed9c12ea278c38cfc1fcbfa1401f2392",
+    "environment/pxsr_stdcp03b_points.json": "a0812215aa2a8d260204beeaa5dcd1e18bf39a9817cc18efb04014faef382bcc",
+    "environment/rig.xml": "ea26a7545620d738d214a4d5d4cb9f756b364e6361ab7cabc39a17e08664e4fa",
+    "environment/sample_stage.xml": "5c7d8d3914ee221ff425fb48bf196e9cf9bfa629628e3cc20391510cb1b266eb",
+    "environment/sensors.py": "c4a49845ae2f3da76ac856ce4e8e2dbd488bc265b4c6889e2b931e1b9a17d573",
+    "environment/skillbook.py": "37e12112b1a982e72a97589f0b85958aad698bf0c5b7e95f799c23d745df955e",
+    "environment/so101.xml": "68c5a3b32b9d66afb3d0f536ccfe73ba51d05837730f144d95a191c72acde220",
+    "environment/test_strip_scene.xml": "221ba25a4c6d739cdbffb380e26b545284de3fc2168dd1912883ab0f5c78daf4",
+    "environment/vial_scene.xml": "8b0407453d867c25fb73259cf6a93574624bc59725db2c6bb15b8e915b76c09d",
+    "environment/warm_scene.xml": "acabb0d91e87ee3de4b3245199cf8472a2526149470112cc961e50c932e95b90",
+    "tools/keypose_plan.py": "14a22ad01bbfe7e5cb7113b4c081bedc8bf412f8c4510487f6461e254dc32bad",
+    "tools/run_astra_study.py": "cac42d93af036d22044712f87a00e5010d5ce9f2505816bee59779f4b5667598",
+    "tools/run_keypose_study.py": "481ded14e1880efb827c9781fd26295e668e365b7dbbc53a9d0cc384a539ac28",
+    "tools/run_registered_astra.py": "3ec4968ec343dd31c472c7fec6aa5ec55a3d930fcb279d52bd764562a71c6441"
+  },
+  "workers": 2
+}

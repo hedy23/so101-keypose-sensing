@@ -1,0 +1,11 @@
+task,arm,episodes,calls,standalone_sensing,sequence_calls,sequences_with_error,requested_keyposes,completed_keyposes,error_calls,sequence_tokens
+all,AP,16,146,15,18,9,32,21,23,219386
+all,F,16,179,47,14,5,27,19,22,153114
+can_transfer,AP,6,66,1,13,7,25,16,13,158418
+can_transfer,F,6,87,16,9,3,17,12,12,98715
+dropper,AP,2,12,0,0,0,0,0,2,0
+dropper,F,2,17,6,0,0,0,0,1,0
+thermal_window,AP,6,47,14,1,0,1,1,4,12115
+thermal_window,F,6,47,20,0,0,0,0,4,0
+warm_transfer,AP,2,21,0,4,2,6,4,4,48853
+warm_transfer,F,2,28,5,5,2,10,7,5,54399
