@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>판단별 실행 기록 · SO-ARM101</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173441;background:#f2f6f6;font:15px/1.65 system-ui,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{max-width:1100px;margin:auto;padding:25px 22px}nav,header,.controls,.facts,.pair,.filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,header{justify-content:space-between}nav{font-size:13px;letter-spacing:.025em;color:#536c76}a{color:#006b5c;text-underline-offset:4px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,33px);letter-spacing:-.05em;margin:22px 0 5px}h2{font-size:18px;letter-spacing:-.03em}
+p,small,footer{color:#516876}small{font-size:13px}label{font-size:12px;font-weight:700;color:#46606d}
+select,button{font:inherit;font-weight:600;border-radius:7px;border:1px solid #b7cccf;background:white;color:#183642;padding:8px 13px;cursor:pointer}
+select{font-size:15px;margin-left:8px}button[aria-pressed=true],#play{background:#00695b;border-color:#00695b;color:white}
+button:disabled{opacity:.42;cursor:default}button:not(:disabled):hover{border-color:#15796a}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d79b25;outline-offset:3px}
+.filter{margin:24px 0 16px}.pair{gap:4px}.pair button{min-width:94px}.filter small{margin-left:auto}
+.facts{background:white;border:1px solid #dce6e7;border-radius:10px;padding:16px;margin-bottom:16px}.facts div{flex:1;min-width:105px;padding-left:10px}.facts strong{display:block;font-size:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:16px;align-items:start}
+article,.ledger{padding:18px;background:white;border-radius:11px;border:1px solid #dce6e7;min-width:0}
+figure{margin:0;background:#132a32;border-radius:10px;overflow:hidden}img{display:block;width:100%;aspect-ratio:16/9}figcaption{padding:9px 13px;color:#daedee;font-size:13px;display:flex;justify-content:space-between}
+.controls{margin:12px 0 0;gap:6px}.controls button{font-size:14px;min-width:68px}.controls output{margin-left:auto;font-weight:650}
+input{accent-color:#007562;width:100%;margin:12px 0 2px}#skill{color:#006b5a;font-size:21px}#error{color:#984308;font-weight:650}dl{margin:12px 0;display:grid;grid-template-columns:34% 1fr;gap:6px 0}dt,dd{margin:0;border-bottom:1px solid #e6eded;padding:5px 0}dt{color:#566f79}dd{font-weight:600;text-align:right}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f6;border-radius:6px;margin:8px 0 0;padding:10px;color:#204550;font:13px/1.55 Consolas,monospace;max-height:240px;overflow:auto}
+summary{cursor:pointer;color:#006b5c;font-weight:600}.ledger{margin:14px 0}.scroll{overflow:auto;max-height:420px;margin-top:11px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:right}
+th,td{border-bottom:1px solid #deeaec;padding:6px 10px}th{position:sticky;top:0;background:#e9f0f1;font-weight:600}th:first-child,td:first-child{text-align:left}
+td button{display:block;background:none;border:0;font-size:14px;text-align:left;padding:3px 0;color:#006b5c;text-decoration:underline;text-underline-offset:3px;width:100%}tr[aria-current=true]{background:#d6f2ea}footer{font-size:13px;margin:18px 0}
+@media(max-width:780px){main{padding:16px 12px}.grid{grid-template-columns:1fr}.filter{gap:8px}.facts{display:grid;grid-template-columns:1fr 1fr;padding:12px}.filter small{margin-left:0}.facts div{padding:0}.facts strong{font-size:19px}.ledger,article{padding:13px}td,th{padding:6px}select{margin-left:4px}nav{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>SO-ARM101　 /　 SENSOR SKILLBOOK</b><a href="results.html">다섯 조건 결과표 ↗</a></nav>
+<h1>모델이 선택한 동작과 관측</h1>
+<p>같은 장면에서 A′와 F가 내린 명령을 차례로 확인할 수 있다. 영상은 실행 기록을 MuJoCo에서 다시 재생해 얻은 외부 카메라 화면이다.</p>
+<div class="filter">
+<label>과제<select id="task"></select></label><label>장면<select id="seed"></select></label>
+<div class="pair"><button id="AP">A′ · 전체</button><button id="F">F · 선택</button></div>
+<small id="caption"></small>
+</div>
+<div class="facts">
+<div><small>과제 판정</small><strong id="outcome"></strong></div>
+<div><small>모델 호출</small><strong id="count"></strong></div>
+<div><small>총 토큰</small><strong id="total"></strong></div>
+<div><small>연속 동작 명령</small><strong id="seq"></strong></div>
+</div>
+<div class="grid">
+<div>
+<figure><img id="image" alt="MuJoCo 외부 카메라에서 본 로봇 동작"><figcaption><span id="sim"></span><span>관찰용 카메라</span></figcaption></figure>
+<div class="controls"><button id="prev">이전</button><button id="play">재생</button><button id="next">다음</button><output id="position" for="step"></output></div>
+<input type="range" min="1" value="1" step="1" id="step" aria-label="모델 호출 번호">
+<small>호출을 고르면 명령 직후의 장면이 보인다. 재생을 누르면 선택한 명령이 시작되기 전으로 돌아가 동작을 보여 준다.</small>
+</div>
+<article>
+<header><h2 id="skill"></h2><small id="error"></small></header>
+<dl>
+<dt>입력 토큰</dt><dd id="input"></dd><dt>출력 토큰</dt><dd id="output"></dd>
+<dt>누적 토큰</dt><dd id="sum"></dd><dt>모델 응답 시간</dt><dd id="wall"></dd>
+<dt>시뮬레이션</dt><dd id="span"></dd><dt>반환된 센서</dt><dd id="sensors"></dd>
+</dl>
+<details open><summary>실행 명령</summary><pre id="cmd"></pre></details>
+</article>
+</div>
+<div class="ledger">
+<header><h2>호출별 기록</h2><small>명령을 눌러 해당 장면 보기</small></header>
+<div class="scroll"><table><thead><tr><th>순서 · 명령</th><th>입력</th><th>출력</th><th>합계</th><th>누적 토큰</th><th>동작 경과</th><th>모델 응답</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<footer>외부 카메라는 모델에 전달하지 않았다. 동작 중 약 0.33초 간격과 각 명령의 경계에서 장면을 추출했다. 모델이 응답을 기다리는 시간은 재생에서 생략한다. 거부된 연속 동작은 실패한 목표 직전까지 진행될 수 있다. 센서 목록은 응답에 포함된 채널이며 기존 표본이 다시 포함될 수 있다. 입력에는 캐시 입력이, 출력에는 추론 토큰이 포함된다.</footer>
+</main>
+<script id="records" type="application/json">__EPISODES__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), text=(id,value)=>el(id).textContent=value;
+const data=JSON.parse(el('records').textContent), fmt=n=>n.toLocaleString('ko-KR');
+const tasks={warm_transfer:'따뜻한 통',can_transfer:'얇은 캔',dropper:'스포이드',thermal_window:'가열 시험지'};
+const outcome={success:'성공',failed:'실패',timeout:'상한 도달'};
+const skill={look_left:'왼쪽 카메라',look_right:'오른쪽 카메라',look_wrist:'손목 카메라',move:'이동',execute_sequence:'연속 동작',set_grip:'그리퍼 조절',measure_depth:'깊이 측정',sense_heat:'온도 측정',feel_contact:'접촉 확인',listen:'소리 측정',finish:'완료 판정',give_up:'포기'};
+const channel={rgb_left:'왼쪽',rgb_right:'오른쪽',wrist_rgb:'손목',depth:'깊이',thermal:'열',touch_left:'왼쪽 촉각',touch_right:'오른쪽 촉각',audio:'소리'};
+let run, index=0, arm='AP', timer, playing=false;
+function pause(){
+ clearTimeout(timer);playing=false;text('play','재생');
+}
+function frame(j){
+ const [time,image]=run.frames[j];
+ if(el('image').dataset.key!==run.seed+run.arm+'-'+image){
+  el('image').src='data:image/webp;base64,'+run.images[image];
+  el('image').dataset.key=run.seed+run.arm+'-'+image;
+ }
+ text('sim','시뮬레이션 '+time.toFixed(3)+'초');
+}
+function select(i, animate=false){
+ if(!animate)pause();
+ index=i;
+ const c=run.calls[i], [a,b]=run.bounds.slice(i,i+2);
+ el('step').value=i+1;el('prev').disabled=i===0;el('next').disabled=i===run.calls.length-1;
+ text('position',(i+1)+' / '+run.calls.length+'회');
+ text('skill',skill[c.skill]||'명령 형식 오류');
+ const n=(c.action.keyposes||[]).length;
+ text('error',(c.error?'명령 오류　':'')+(n?'목표 '+c.completed+'/'+n+' 완료':''));
+ text('input',fmt(c.input));text('output',fmt(c.output));
+ text('sum',fmt(c.running));text('wall',c.wall.toFixed(2)+'초');
+ text('span',run.frames[a][0].toFixed(2)+' → '+run.frames[b][0].toFixed(2)+'초');
+ text('sensors',c.sensors.map(s=>channel[s]).join(' · ')||'없음');
+ text('cmd',Object.keys(c.action).length?JSON.stringify(c.action,null,2):'형식이 맞지 않아 명령 내용 생략');
+ el('cmd').scrollTop=0;
+ const rows=el('rows').children;
+ for(let k=0;k<rows.length;k++)rows[k].setAttribute('aria-current',k===i?'true':'false');
+ const scroller=el('rows').closest('.scroll'), y=rows[i].getBoundingClientRect().top-scroller.getBoundingClientRect().top;
+ if(y<35 || y+rows[i].offsetHeight>scroller.clientHeight)scroller.scrollTop+=y-scroller.clientHeight/2;
+ if(!animate){frame(b);return;}
+ let j=a;
+ function show(){
+  frame(j);
+  if(j<b){
+   const delay=Math.max(90,1000*(run.frames[j+1][0]-run.frames[j][0]));
+   j++;timer=setTimeout(show,delay);
+  }else if(i<run.calls.length-1){
+   timer=setTimeout(()=>select(i+1,true),650);
+  }else{pause();}
+ }
+ show();
+}
+function switchRun(){
+ pause();
+ run=data.find(r=>r.task===el('task').value && r.seed===el('seed').value && r.arm===arm);
+ if(!run){run=data.find(r=>r.seed===el('seed').value);arm=run.arm;}
+ for(const key of ['AP','F']){
+  el(key).setAttribute('aria-pressed',arm===key?'true':'false');
+  el(key).disabled=!data.some(r=>r.seed===run.seed&&r.arm===key);
+ }
+ text('caption',arm==='AP'?'명령 후 전체 관측':'명령 후 선택 관측');
+ text('outcome',outcome[run.outcome]);text('count',run.calls.length+'회');text('total',fmt(run.tokens));
+ text('seq',run.calls.filter(c=>c.skill==='execute_sequence').length+'회');
+ el('step').max=run.calls.length;
+ let running=0;
+ el('rows').replaceChildren();
+ run.calls.forEach((c,i)=>{
+  const row=el('rows').insertRow(), button=document.createElement('button');
+  button.textContent=String(i+1).padStart(2,'0')+'　'+(skill[c.skill]||'형식 오류')+(c.error?' · 오류':'');
+  button.onclick=()=>select(i);row.insertCell().append(button);
+  c.running=running+=c.input+c.output;
+  const dt=run.frames[run.bounds[i+1]][0]-run.frames[run.bounds[i]][0];
+  for(const s of [fmt(c.input),fmt(c.output),fmt(c.input+c.output),fmt(running),dt.toFixed(2)+'초',c.wall.toFixed(2)+'초'])row.insertCell().textContent=s;
+ });
+ select(0);
+}
+function changeTask(){
+ el('seed').replaceChildren();
+ for(const seed of new Set(data.filter(r=>r.task===el('task').value).map(r=>r.seed)))el('seed').add(new Option(seed,seed));
+ switchRun();
+}
+for(const t of Object.keys(tasks))if(data.some(r=>r.task===t))el('task').add(new Option(tasks[t],t));
+el('task').onchange=changeTask;el('seed').onchange=switchRun;
+for(const key of ['AP','F'])el(key).onclick=()=>{arm=key;switchRun();};
+el('step').oninput=()=>select(Number(el('step').value)-1);
+el('prev').onclick=()=>select(index-1);el('next').onclick=()=>select(index+1);
+el('play').onclick=()=>{
+ if(playing){pause();return;}
+ playing=true;text('play','정지');select(index===run.calls.length-1?0:index,true);
+};
+changeTask();
+</script>
+</body>
+</html>
