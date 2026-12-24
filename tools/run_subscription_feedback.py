@@ -1,6 +1,6 @@
 """Execute the registered feedback scenes with the user's authenticated ChatGPT CLI."""
 import argparse
-import fcntl
+from study_lock import lock_run
 import hashlib
 import json
 import subprocess
@@ -70,7 +70,7 @@ def main():
 
     RUN.mkdir(exist_ok=True)
     with (RUN / "run.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock_run(lock)
         manifest = {"backend": "chatgpt_subscription_codex_cli", "cash_api_charge_measured": False,
                     "workers": args.workers, "assignments_sha256":
                         hashlib.sha256((STUDY / "assignments.csv").read_bytes()).hexdigest(),

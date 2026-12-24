@@ -1,7 +1,7 @@
 """Run matched SO-ARM101 episodes using the signed-in ChatGPT Codex CLI."""
 import argparse
 import hashlib
-import fcntl
+from study_lock import lock_run
 import json
 import os
 import random
@@ -28,7 +28,8 @@ from skillbook import ACTIONS, OBSERVATIONS, Skillbook
 MODEL = "gpt-6.2-astra"
 EFFORT = "xhigh"
 SCHEMA_FILES = {"A": "schema.json", "C": "schema.json", "B": "schema-kit.json",
-                "D": "schema-facts.json", "E": "schema-observe-after.json"}
+                "D": "schema-facts.json", "E": "schema-observe-after.json",
+                "AP": "schema-keyposes.json", "F": "schema-keyposes-selective.json"}
 # The same instruction prefix is sent in every experimental condition.
 INSTRUCTIONS = """You are the closed-loop decision policy for a physical robot simulation.
 You receive a goal, commands, calibrated proprioception and sensor observations.
@@ -170,7 +171,15 @@ def prompt_payload(greeting, history, current, atlas_folder=None, history_media=
 def decision_contract(task, heat_timing, select_heat_detail, condition):
     """Both transports expose the same task instructions and action schema."""
     properties = dict(COMMON_PROPERTIES)
-    if condition == "E":
+    if condition in ("AP", "F"):
+        pose = {key: COMMON_PROPERTIES[key] for key in ("xyz_m", "tilt_deg", "roll_deg", "gap_mm")}
+        properties["skill"] = {"type": "string", "enum": [*OBSERVATIONS, *ACTIONS, "execute_sequence"]}
+        properties["keyposes"] = {
+            "type": ["array", "null"],
+            "items": {"type": "object", "properties": pose, "required": list(pose),
+                      "additionalProperties": False},
+        }
+    if condition in ("E", "F"):
         properties["observe_after"] = {
             "type": ["array", "null"], "items": {"type": "string", "enum": list(OBSERVATIONS)}
         }
@@ -281,6 +290,11 @@ class Astra:
             if not isinstance(request, dict):
                 raise ValueError("Expected action object")
             audit["action"] = {key: value for key, value in request.items() if value is not None}
+            if isinstance(request.get("keyposes"), list):
+                audit["action"]["keyposes"] = [
+                    {k: v for k, v in item.items() if v is not None} if isinstance(item, dict) else item
+                    for item in request["keyposes"]
+                ]
         except (ValueError, KeyError, StopIteration, TypeError):
             audit["failure"] = "invalid_action_format"
         return audit
@@ -318,7 +332,7 @@ def simulate(key, condition, folder, agent, call_limit, history_turns, image_mod
                 "submitted_utc": datetime.now(timezone.utc).isoformat(),
                 "index": idx+1, "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                 "response_schema_sha256": agent.schema_sha256,
-                "image_files": [str(img.relative_to(folder)) for img in images],
+                "image_files": [img.relative_to(folder).as_posix() for img in images],
                 "image_sha256": [hashlib.sha256(img.read_bytes()).hexdigest() for img in images],
                 "retained_turns": len(history), "omitted_turns": len(public)-len(history),
             }
@@ -345,7 +359,9 @@ def simulate(key, condition, folder, agent, call_limit, history_turns, image_mod
                     result = book.step(action)
                 except (ValueError, KeyError, TypeError) as error:
                     result = {"error": str(error), "robot": bench.robot_state(),
-                              "sensors": current.get("sensors", {}) if condition in ("A","B") else {}}
+                              "sensors": current.get("sensors", {}) if condition in ("A","B","AP") else {}}
+                    if hasattr(error, "sequence"):
+                        result["sequence"] = error.sequence
                     if condition == "D":
                         result["valid_facts"] = book.memory
             call.update(result=result, local_s=monotonic()-physics_wall_start,
@@ -489,7 +505,7 @@ def main():
     if args.sparse_touch:
         manifest["sparse_touch"] = True
     with (folder / "run.lock").open("a") as lock, tempfile.TemporaryDirectory(prefix="astra-controller-") as work:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock_run(lock)
         agents = {arm: Astra(Path(work), args.decision_timeout, args.task, args.heat_timing,
                             args.select_heat_detail, condition=arm) for arm in args.condition}
         manifest_path = folder / "manifest.json"

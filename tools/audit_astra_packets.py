@@ -34,7 +34,7 @@ def local_raw(sample, case):
 
 def case_paths(folder, manifest):
     if manifest.get("backend") != "direct_responses":
-        return sorted(folder.glob("*-?"))
+        return sorted([*folder.glob("*-?"), *folder.glob("*-AP")])
     planned = set()
     for row in manifest["plan"]:
         task, seed, arm = row["task"], str(row["seed"]), row["arm"]
@@ -92,7 +92,7 @@ def audit(folder):
             raise ValueError(f"Raw initial packet unavailable for independent reconstruction: {case.name}")
         current = local_raw(json.loads(initial.read_text()), case)
         history = []
-        condition = case.name[-1]
+        condition = case.name.rsplit("-", 1)[-1]
         schema_files = manifest.get("response_schema_files")
         if direct:
             totals["captured_cases"] += 1
@@ -127,7 +127,7 @@ def audit(folder):
             totals["attempts"] += 1
             totals["png_references"] += len(images)
             obs = prompt["latest_observation"]
-            if condition == "A":
+            if condition in ("A", "AP"):
                 assert set(obs["sensors"]) == CHANNELS
             observations = [(obs, current), *((pack["observation"], raw["observation"])
                 for pack, raw in zip(prompt["earlier_public_turns"], retained, strict=True))]

@@ -1,7 +1,7 @@
 """Validate or execute the registered 48-slot comparison through the direct Responses API."""
 import argparse
 import csv
-import fcntl
+from study_lock import lock_run
 import hashlib
 import json
 from collections import Counter, defaultdict
@@ -103,7 +103,7 @@ def run_scene(items):
 def run(rows, root, credit, max_episodes, workers):
     root.mkdir(parents=True, exist_ok=True)
     with (root / "run.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock_run(lock)
         config = manifest(rows)
         stored = root / "manifest.json"
         if stored.exists() and json.loads(stored.read_bytes()) != config:
@@ -160,7 +160,7 @@ def main():
         root.mkdir(parents=True, exist_ok=True)
         case = root / "development-can-A"
         with (root / "run.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_run(lock)
             if case.exists():
                 p.error("The calibration attempt already exists; inspect its ledger before retrying")
             budget = Budget(root / "usage.sqlite3", args.remaining_credit_usd, 5)
