@@ -232,7 +232,7 @@ p + p, p + details, details + p { margin-top: .85rem; }
 
 /* Same colors for each observation policy in the overview, player and charts. */
 .study {
-  --all: #b9ed70; --separate: #73c2cd; --after: #e6b76f;
+  --all: #b9ed70; --separate: #73c2cd; --after: #e6b76f; --keypose-all: #b9acff; --keypose-select: #72ddae;
   --chart-line: 2px;
 }
 .study .outcome-row:nth-child(1) i { background:var(--all); }
@@ -289,7 +289,9 @@ p + p, p + details, details + p { margin-top: .85rem; }
 #run-arms { display:grid; grid-template-columns:repeat(5,minmax(max-content,1fr)); container-type:inline-size; overflow-x:auto; margin:.7rem 0 .45rem; gap:.55rem; }
 #run-arms button { display:grid; grid-template-columns:1fr; align-items:baseline; gap:.25rem; text-align:left; border:1px solid var(--rule); padding:.62rem .7rem; color:#d4ded6; background:#161c19; --shade:var(--all); }
 #run-arms button[value=C] { --shade:var(--separate); }
-#run-arms button[value=E],#run-arms button[value=F] { --shade:var(--after); }
+#run-arms button[value=E] { --shade:var(--after); }
+#run-arms button[value=AP] { --shade:var(--keypose-all); }
+#run-arms button[value=F] { --shade:var(--keypose-select); }
 #run-arms button:disabled { opacity:.52; cursor:default; }
 #run-arms button[aria-pressed=true],#run-arms button:hover { border-color:var(--shade); background:color-mix(in srgb,var(--shade) 9%,#111613); }
 #run-arms button[aria-pressed=true] b { color:var(--shade); }
@@ -387,4 +389,17 @@ p + p, p + details, details + p { margin-top: .85rem; }
 #cohort-player .run-decision { line-height:1.55; }
 @media(max-width:560px) {
   #run-cues button { font-size:.78rem; padding:.35rem .45rem; }
+}
+
+#brief-bars { height:auto; min-height:7.2rem; margin-block:.7rem; }
+.outcome-plot[data-metric="tokens"] { --number:5.8em; }
+#outcome-chart .outcome-choices { flex-wrap:nowrap; max-width:100%; min-width:0; overflow-x:auto; gap:.3rem; }
+#outcome-chart .outcome-choices button { flex:none; white-space:nowrap; padding:.42rem .45rem; font-size:.84rem; }
+.scene-reading a { white-space:nowrap; }
+#warm-guide { background:var(--tile); padding:.65rem .85rem; margin:.55rem 0; font-size:.9rem; }
+#warm-guide summary { color:var(--lime); cursor:pointer; }
+#warm-guide p { margin:.75rem 0 .2rem; }
+@container (max-width: 42rem) {
+  #comparison #task-totals :is(th,td) { font-size:.77rem; padding-inline:.14rem; }
+  #comparison #task-totals th:first-child { padding-right:.35rem; }
 }

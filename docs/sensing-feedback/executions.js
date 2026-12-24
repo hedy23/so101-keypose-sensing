@@ -68,6 +68,8 @@ async function showAstraExecutions() {
   }
   function updatePicker(row) {
     current = row;
+    const guide = el("warm-guide");
+    if (guide) guide.hidden = row.task !== "warm_transfer";
     preferred[row.task] = row.seed;
     taskButtons.forEach(button => button.setAttribute("aria-pressed", button.value === row.task));
     const seeds = [...new Set(finished.filter(r => r.task === row.task).map(r => r.seed))].sort();

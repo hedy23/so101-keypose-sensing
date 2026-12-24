@@ -1,0 +1,608 @@
+<svg aria-labelledby="title desc" xml:lang="ko" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" xmlns="http://www.w3.org/2000/svg" width="860" height="1040" viewBox="0 0 860 1040" role="img">
+  <title id="title">같은 16개 장면에서 비교한 모델 호출 수와 API 단가 환산액</title>
+  <desc id="desc">각 선은 한 장면의 A, C, E, A′, F 실행을 연결한다. 실패한 실행은 ×로 표시하고 집계에 포함했다.</desc>
+  <rect width="860" height="1040" fill="#151d19" />
+  <circle cx="42" cy="42" r="7" fill="#69cbd0" />
+  <text x="59" y="49" fill="#d4dfd7" text-anchor="start" font-size="20" font-weight="400">얇은 캔</text>
+  <circle cx="178" cy="42" r="7" fill="#ffae76" />
+  <text x="195" y="49" fill="#d4dfd7" text-anchor="start" font-size="20" font-weight="400">시험지</text>
+  <circle cx="318" cy="42" r="7" fill="#abb4fc" />
+  <text x="335" y="49" fill="#d4dfd7" text-anchor="start" font-size="20" font-weight="400">따뜻한 통</text>
+  <circle cx="485" cy="42" r="7" fill="#e39ac6" />
+  <text x="502" y="49" fill="#d4dfd7" text-anchor="start" font-size="20" font-weight="400">스포이드</text>
+  <text x="822" y="49" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">● 성공     × 실패</text>
+  <line x1="36" x2="824" y1="78" y2="78" stroke="#3b4b42" />
+  <line x1="36" x2="824" y1="524" y2="524" stroke="#3b4b42" />
+  <line x1="36" x2="824" y1="970" y2="970" stroke="#3b4b42" />
+  <g transform="translate(0 94)">
+    <text x="36" y="34" fill="#f1f6f0" text-anchor="start" font-size="25" font-weight="700">실행당 모델 호출 수 (회)</text>
+    <line x1="89" x2="799" y1="341.000" y2="341.000" stroke="#3b4b42" />
+    <text x="75" y="348.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">0</text>
+    <line x1="89" x2="799" y1="297.000" y2="297.000" stroke="#3b4b42" />
+    <text x="75" y="304.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">5</text>
+    <line x1="89" x2="799" y1="253.000" y2="253.000" stroke="#3b4b42" />
+    <text x="75" y="260.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">10</text>
+    <line x1="89" x2="799" y1="209.000" y2="209.000" stroke="#3b4b42" />
+    <text x="75" y="216.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">15</text>
+    <line x1="89" x2="799" y1="165.000" y2="165.000" stroke="#3b4b42" />
+    <text x="75" y="172.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">20</text>
+    <line x1="89" x2="799" y1="121.000" y2="121.000" stroke="#3b4b42" />
+    <text x="75" y="128.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">25</text>
+    <line x1="89" x2="799" y1="77.000" y2="77.000" stroke="#3b4b42" />
+    <text x="75" y="84.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">30</text>
+    <text x="122" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">A</text>
+    <text x="122" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">전체 센서</text>
+    <text x="283" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">C</text>
+    <text x="283" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">별도 요청</text>
+    <text x="444" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">E</text>
+    <text x="444" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">동작 직후</text>
+    <text x="605" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">A′</text>
+    <text x="605" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">연속·전체</text>
+    <text x="766" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">F</text>
+    <text x="766" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">연속·선택</text>
+    <g stroke-width="2.2" stroke-linejoin="round" fill="none" opacity="0.80">
+      <polyline points="110.0,253.000 271.0,156.200 432.0,209.000 593.0,244.200 754.0,209.000" stroke="#69cbd0" />
+      <polyline points="111.6,253.000 272.6,173.800 433.6,226.600 594.6,244.200 755.6,226.600" stroke="#69cbd0" />
+      <polyline points="113.2,244.200 274.2,85.800 435.2,182.600 596.2,253.000 757.2,165.000" stroke="#69cbd0" />
+      <polyline points="114.8,235.400 275.8,191.400 436.8,217.800 597.8,253.000 758.8,244.200" stroke="#69cbd0" />
+      <polyline points="116.4,244.200 277.4,129.800 438.4,209.000 599.4,244.200 760.4,200.200" stroke="#69cbd0" />
+      <polyline points="118.0,261.800 279.0,138.600 440.0,173.800 601.0,226.600 762.0,235.400" stroke="#69cbd0" />
+      <polyline points="119.6,226.600 280.6,165.000 441.6,147.400 602.6,226.600 763.6,217.800" stroke="#ffae76" />
+      <polyline points="121.2,323.400 282.2,323.400 443.2,323.400 604.2,323.400 765.2,323.400" stroke="#ffae76" />
+      <polyline points="122.8,253.000 283.8,235.400 444.8,191.400 605.8,253.000 766.8,200.200" stroke="#ffae76" />
+      <polyline points="124.4,323.400 285.4,323.400 446.4,323.400 607.4,323.400 768.4,323.400" stroke="#ffae76" />
+      <polyline points="126.0,253.000 287.0,85.800 448.0,261.800 609.0,182.600 770.0,244.200" stroke="#ffae76" />
+      <polyline points="127.6,323.400 288.6,323.400 449.6,323.400 610.6,323.400 771.6,323.400" stroke="#ffae76" />
+      <polyline points="129.2,261.800 290.2,129.800 451.2,217.800 612.2,244.200 773.2,200.200" stroke="#abb4fc" />
+      <polyline points="130.8,253.000 291.8,173.800 452.8,244.200 613.8,253.000 774.8,235.400" stroke="#abb4fc" />
+      <polyline points="132.4,279.400 293.4,209.000 454.4,253.000 615.4,288.200 776.4,288.200" stroke="#e39ac6" />
+      <polyline points="134.0,288.200 295.0,235.400 456.0,261.800 617.0,288.200 778.0,244.200" stroke="#e39ac6" />
+    </g>
+    <g>
+      <circle cx="110.0" cy="253.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · A · 성공 · 10회</title>
+      </circle>
+      <circle cx="271.0" cy="156.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · C · 성공 · 21회</title>
+      </circle>
+      <circle cx="432.0" cy="209.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · E · 성공 · 15회</title>
+      </circle>
+      <circle cx="593.0" cy="244.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · A′ · 성공 · 11회</title>
+      </circle>
+      <circle cx="754.0" cy="209.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · F · 성공 · 15회</title>
+      </circle>
+      <circle cx="111.6" cy="253.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · A · 성공 · 10회</title>
+      </circle>
+      <circle cx="272.6" cy="173.800" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · C · 성공 · 19회</title>
+      </circle>
+      <circle cx="433.6" cy="226.600" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · E · 성공 · 13회</title>
+      </circle>
+      <circle cx="594.6" cy="244.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · A′ · 성공 · 11회</title>
+      </circle>
+      <circle cx="755.6" cy="226.600" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · F · 성공 · 13회</title>
+      </circle>
+      <circle cx="113.2" cy="244.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · A · 성공 · 11회</title>
+      </circle>
+      <circle cx="274.2" cy="85.800" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · C · 성공 · 29회</title>
+      </circle>
+      <circle cx="435.2" cy="182.600" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · E · 성공 · 18회</title>
+      </circle>
+      <circle cx="596.2" cy="253.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · A′ · 성공 · 10회</title>
+      </circle>
+      <circle cx="757.2" cy="165.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · F · 성공 · 20회</title>
+      </circle>
+      <circle cx="114.8" cy="235.400" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · A · 성공 · 12회</title>
+      </circle>
+      <circle cx="275.8" cy="191.400" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · C · 성공 · 17회</title>
+      </circle>
+      <circle cx="436.8" cy="217.800" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · E · 성공 · 14회</title>
+      </circle>
+      <circle cx="597.8" cy="253.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · A′ · 성공 · 10회</title>
+      </circle>
+      <circle cx="758.8" cy="244.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · F · 성공 · 11회</title>
+      </circle>
+      <circle cx="116.4" cy="244.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · A · 성공 · 11회</title>
+      </circle>
+      <circle cx="277.4" cy="129.800" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · C · 성공 · 24회</title>
+      </circle>
+      <circle cx="438.4" cy="209.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · E · 성공 · 15회</title>
+      </circle>
+      <circle cx="599.4" cy="244.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · A′ · 성공 · 11회</title>
+      </circle>
+      <circle cx="760.4" cy="200.200" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · F · 성공 · 16회</title>
+      </circle>
+      <circle cx="118.0" cy="261.800" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · A · 성공 · 9회</title>
+      </circle>
+      <circle cx="279.0" cy="138.600" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · C · 성공 · 23회</title>
+      </circle>
+      <circle cx="440.0" cy="173.800" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · E · 성공 · 19회</title>
+      </circle>
+      <circle cx="601.0" cy="226.600" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · A′ · 성공 · 13회</title>
+      </circle>
+      <circle cx="762.0" cy="235.400" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · F · 성공 · 12회</title>
+      </circle>
+      <circle cx="119.6" cy="226.600" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · A · 성공 · 13회</title>
+      </circle>
+      <circle cx="280.6" cy="165.000" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · C · 성공 · 20회</title>
+      </circle>
+      <circle cx="441.6" cy="147.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · E · 성공 · 22회</title>
+      </circle>
+      <circle cx="602.6" cy="226.600" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · A′ · 성공 · 13회</title>
+      </circle>
+      <circle cx="763.6" cy="217.800" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · F · 성공 · 14회</title>
+      </circle>
+      <circle cx="121.2" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · A · 성공 · 2회</title>
+      </circle>
+      <circle cx="282.2" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · C · 성공 · 2회</title>
+      </circle>
+      <circle cx="443.2" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · E · 성공 · 2회</title>
+      </circle>
+      <circle cx="604.2" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · A′ · 성공 · 2회</title>
+      </circle>
+      <circle cx="765.2" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · F · 성공 · 2회</title>
+      </circle>
+      <circle cx="444.8" cy="191.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156102 · E · 성공 · 17회</title>
+      </circle>
+      <circle cx="605.8" cy="253.000" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156102 · A′ · 성공 · 10회</title>
+      </circle>
+      <circle cx="766.8" cy="200.200" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156102 · F · 성공 · 16회</title>
+      </circle>
+      <circle cx="124.4" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · A · 성공 · 2회</title>
+      </circle>
+      <circle cx="285.4" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · C · 성공 · 2회</title>
+      </circle>
+      <circle cx="446.4" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · E · 성공 · 2회</title>
+      </circle>
+      <circle cx="607.4" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · A′ · 성공 · 2회</title>
+      </circle>
+      <circle cx="768.4" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · F · 성공 · 2회</title>
+      </circle>
+      <circle cx="126.0" cy="253.000" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156104 · A · 성공 · 10회</title>
+      </circle>
+      <circle cx="287.0" cy="85.800" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156104 · C · 성공 · 29회</title>
+      </circle>
+      <circle cx="609.0" cy="182.600" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156104 · A′ · 성공 · 18회</title>
+      </circle>
+      <circle cx="127.6" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · A · 성공 · 2회</title>
+      </circle>
+      <circle cx="288.6" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · C · 성공 · 2회</title>
+      </circle>
+      <circle cx="449.6" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · E · 성공 · 2회</title>
+      </circle>
+      <circle cx="610.6" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · A′ · 성공 · 2회</title>
+      </circle>
+      <circle cx="771.6" cy="323.400" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · F · 성공 · 2회</title>
+      </circle>
+      <circle cx="129.2" cy="261.800" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · A · 성공 · 9회</title>
+      </circle>
+      <circle cx="290.2" cy="129.800" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · C · 성공 · 24회</title>
+      </circle>
+      <circle cx="451.2" cy="217.800" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · E · 성공 · 14회</title>
+      </circle>
+      <circle cx="612.2" cy="244.200" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · A′ · 성공 · 11회</title>
+      </circle>
+      <circle cx="773.2" cy="200.200" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · F · 성공 · 16회</title>
+      </circle>
+      <circle cx="130.8" cy="253.000" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · A · 성공 · 10회</title>
+      </circle>
+      <circle cx="291.8" cy="173.800" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · C · 성공 · 19회</title>
+      </circle>
+      <circle cx="452.8" cy="244.200" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · E · 성공 · 11회</title>
+      </circle>
+      <circle cx="613.8" cy="253.000" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · A′ · 성공 · 10회</title>
+      </circle>
+      <circle cx="774.8" cy="235.400" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · F · 성공 · 12회</title>
+      </circle>
+      <circle cx="132.4" cy="279.400" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · A · 성공 · 7회</title>
+      </circle>
+      <circle cx="293.4" cy="209.000" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · C · 성공 · 15회</title>
+      </circle>
+      <circle cx="454.4" cy="253.000" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · E · 성공 · 10회</title>
+      </circle>
+      <circle cx="615.4" cy="288.200" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · A′ · 성공 · 6회</title>
+      </circle>
+      <circle cx="776.4" cy="288.200" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · F · 성공 · 6회</title>
+      </circle>
+      <circle cx="134.0" cy="288.200" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · A · 성공 · 6회</title>
+      </circle>
+      <circle cx="295.0" cy="235.400" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · C · 성공 · 12회</title>
+      </circle>
+      <circle cx="456.0" cy="261.800" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · E · 성공 · 9회</title>
+      </circle>
+      <circle cx="617.0" cy="288.200" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · A′ · 성공 · 6회</title>
+      </circle>
+      <circle cx="778.0" cy="244.200" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · F · 성공 · 11회</title>
+      </circle>
+    </g>
+    <g stroke-linecap="round" fill="none">
+      <g transform="translate(122.8 253.000)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156102 · A · 실패 · 10회</title>
+      </g>
+      <g transform="translate(283.8 235.400)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156102 · C · 실패 · 12회</title>
+      </g>
+      <g transform="translate(448.0 261.800)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156104 · E · 실패 · 9회</title>
+      </g>
+      <g transform="translate(770.0 244.200)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156104 · F · 실패 · 11회</title>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(0 540)">
+    <text x="36" y="34" fill="#f1f6f0" text-anchor="start" font-size="25" font-weight="700">실행당 API 단가 환산액 (USD)</text>
+    <line x1="89" x2="799" y1="341.000" y2="341.000" stroke="#3b4b42" />
+    <text x="75" y="348.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">0.00</text>
+    <line x1="89" x2="799" y1="275.000" y2="275.000" stroke="#3b4b42" />
+    <text x="75" y="282.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">0.50</text>
+    <line x1="89" x2="799" y1="209.000" y2="209.000" stroke="#3b4b42" />
+    <text x="75" y="216.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">1.00</text>
+    <line x1="89" x2="799" y1="143.000" y2="143.000" stroke="#3b4b42" />
+    <text x="75" y="150.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">1.50</text>
+    <line x1="89" x2="799" y1="77.000" y2="77.000" stroke="#3b4b42" />
+    <text x="75" y="84.0" fill="#d4dfd7" text-anchor="end" font-size="20" font-weight="400">2.00</text>
+    <text x="122" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">A</text>
+    <text x="122" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">전체 센서</text>
+    <text x="283" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">C</text>
+    <text x="283" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">별도 요청</text>
+    <text x="444" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">E</text>
+    <text x="444" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">동작 직후</text>
+    <text x="605" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">A′</text>
+    <text x="605" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">연속·전체</text>
+    <text x="766" y="376" fill="#f1f6f0" text-anchor="middle" font-size="23" font-weight="700">F</text>
+    <text x="766" y="405" fill="#d4dfd7" text-anchor="middle" font-size="20" font-weight="400">연속·선택</text>
+    <g stroke-width="2.2" stroke-linejoin="round" fill="none" opacity="0.80">
+      <polyline points="110.0,240.140 271.0,150.915 432.0,184.000 593.0,227.401 754.0,225.342" stroke="#69cbd0" />
+      <polyline points="111.6,247.279 272.6,238.601 433.6,219.925 594.6,252.861 755.6,267.510" stroke="#69cbd0" />
+      <polyline points="113.2,242.550 274.2,147.621 435.2,192.808 596.2,241.453 757.2,201.781" stroke="#69cbd0" />
+      <polyline points="114.8,246.008 275.8,256.839 436.8,237.383 597.8,271.584 758.8,277.345" stroke="#69cbd0" />
+      <polyline points="116.4,253.094 277.4,221.166 438.4,226.002 599.4,255.966 760.4,236.761" stroke="#69cbd0" />
+      <polyline points="118.0,277.324 279.0,232.618 440.0,221.877 601.0,229.247 762.0,275.050" stroke="#69cbd0" />
+      <polyline points="119.6,175.958 280.6,160.277 441.6,80.743 602.6,202.494 763.6,242.124" stroke="#ffae76" />
+      <polyline points="121.2,322.705 282.2,334.674 443.2,327.151 604.2,323.162 765.2,327.305" stroke="#ffae76" />
+      <polyline points="122.8,240.461 283.8,224.794 444.8,166.359 605.8,247.762 766.8,223.125" stroke="#ffae76" />
+      <polyline points="124.4,323.048 285.4,327.241 446.4,327.310 607.4,329.165 768.4,333.547" stroke="#ffae76" />
+      <polyline points="126.0,242.451 287.0,111.716 448.0,234.061 609.0,182.225 770.0,270.546" stroke="#ffae76" />
+      <polyline points="127.6,330.097 288.6,327.696 449.6,327.415 610.6,329.240 771.6,333.547" stroke="#ffae76" />
+      <polyline points="129.2,225.921 290.2,167.870 451.2,197.348 612.2,224.662 773.2,216.273" stroke="#abb4fc" />
+      <polyline points="130.8,264.919 291.8,240.776 452.8,272.341 613.8,259.110 774.8,266.242" stroke="#abb4fc" />
+      <polyline points="132.4,263.359 293.4,207.922 454.4,238.778 615.4,291.251 776.4,298.710" stroke="#e39ac6" />
+      <polyline points="134.0,297.406 295.0,263.925 456.0,267.318 617.0,300.359 778.0,279.841" stroke="#e39ac6" />
+    </g>
+    <g>
+      <circle cx="110.0" cy="240.140" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · A · 성공 · $0.7641</title>
+      </circle>
+      <circle cx="271.0" cy="150.915" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · C · 성공 · $1.4400</title>
+      </circle>
+      <circle cx="432.0" cy="184.000" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · E · 성공 · $1.1894</title>
+      </circle>
+      <circle cx="593.0" cy="227.401" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · A′ · 성공 · $0.8606</title>
+      </circle>
+      <circle cx="754.0" cy="225.342" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156000 · F · 성공 · $0.8762</title>
+      </circle>
+      <circle cx="111.6" cy="247.279" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · A · 성공 · $0.7100</title>
+      </circle>
+      <circle cx="272.6" cy="238.601" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · C · 성공 · $0.7757</title>
+      </circle>
+      <circle cx="433.6" cy="219.925" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · E · 성공 · $0.9172</title>
+      </circle>
+      <circle cx="594.6" cy="252.861" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · A′ · 성공 · $0.6677</title>
+      </circle>
+      <circle cx="755.6" cy="267.510" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156001 · F · 성공 · $0.5567</title>
+      </circle>
+      <circle cx="113.2" cy="242.550" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · A · 성공 · $0.7458</title>
+      </circle>
+      <circle cx="274.2" cy="147.621" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · C · 성공 · $1.4650</title>
+      </circle>
+      <circle cx="435.2" cy="192.808" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · E · 성공 · $1.1227</title>
+      </circle>
+      <circle cx="596.2" cy="241.453" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · A′ · 성공 · $0.7541</title>
+      </circle>
+      <circle cx="757.2" cy="201.781" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156002 · F · 성공 · $1.0547</title>
+      </circle>
+      <circle cx="114.8" cy="246.008" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · A · 성공 · $0.7196</title>
+      </circle>
+      <circle cx="275.8" cy="256.839" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · C · 성공 · $0.6376</title>
+      </circle>
+      <circle cx="436.8" cy="237.383" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · E · 성공 · $0.7850</title>
+      </circle>
+      <circle cx="597.8" cy="271.584" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · A′ · 성공 · $0.5259</title>
+      </circle>
+      <circle cx="758.8" cy="277.345" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156003 · F · 성공 · $0.4822</title>
+      </circle>
+      <circle cx="116.4" cy="253.094" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · A · 성공 · $0.6660</title>
+      </circle>
+      <circle cx="277.4" cy="221.166" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · C · 성공 · $0.9078</title>
+      </circle>
+      <circle cx="438.4" cy="226.002" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · E · 성공 · $0.8712</title>
+      </circle>
+      <circle cx="599.4" cy="255.966" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · A′ · 성공 · $0.6442</title>
+      </circle>
+      <circle cx="760.4" cy="236.761" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156004 · F · 성공 · $0.7897</title>
+      </circle>
+      <circle cx="118.0" cy="277.324" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · A · 성공 · $0.4824</title>
+      </circle>
+      <circle cx="279.0" cy="232.618" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · C · 성공 · $0.8211</title>
+      </circle>
+      <circle cx="440.0" cy="221.877" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · E · 성공 · $0.9024</title>
+      </circle>
+      <circle cx="601.0" cy="229.247" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · A′ · 성공 · $0.8466</title>
+      </circle>
+      <circle cx="762.0" cy="275.050" r="5" fill="#69cbd0" opacity=".9">
+        <title>얇은 캔 · 2026156005 · F · 성공 · $0.4996</title>
+      </circle>
+      <circle cx="119.6" cy="175.958" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · A · 성공 · $1.2503</title>
+      </circle>
+      <circle cx="280.6" cy="160.277" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · C · 성공 · $1.3691</title>
+      </circle>
+      <circle cx="441.6" cy="80.743" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · E · 성공 · $1.9716</title>
+      </circle>
+      <circle cx="602.6" cy="202.494" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · A′ · 성공 · $1.0493</title>
+      </circle>
+      <circle cx="763.6" cy="242.124" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156100 · F · 성공 · $0.7491</title>
+      </circle>
+      <circle cx="121.2" cy="322.705" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · A · 성공 · $0.1386</title>
+      </circle>
+      <circle cx="282.2" cy="334.674" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · C · 성공 · $0.0479</title>
+      </circle>
+      <circle cx="443.2" cy="327.151" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · E · 성공 · $0.1049</title>
+      </circle>
+      <circle cx="604.2" cy="323.162" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · A′ · 성공 · $0.1351</title>
+      </circle>
+      <circle cx="765.2" cy="327.305" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156101 · F · 성공 · $0.1038</title>
+      </circle>
+      <circle cx="444.8" cy="166.359" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156102 · E · 성공 · $1.3230</title>
+      </circle>
+      <circle cx="605.8" cy="247.762" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156102 · A′ · 성공 · $0.7064</title>
+      </circle>
+      <circle cx="766.8" cy="223.125" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156102 · F · 성공 · $0.8930</title>
+      </circle>
+      <circle cx="124.4" cy="323.048" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · A · 성공 · $0.1360</title>
+      </circle>
+      <circle cx="285.4" cy="327.241" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · C · 성공 · $0.1042</title>
+      </circle>
+      <circle cx="446.4" cy="327.310" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · E · 성공 · $0.1037</title>
+      </circle>
+      <circle cx="607.4" cy="329.165" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · A′ · 성공 · $0.0897</title>
+      </circle>
+      <circle cx="768.4" cy="333.547" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156103 · F · 성공 · $0.0565</title>
+      </circle>
+      <circle cx="126.0" cy="242.451" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156104 · A · 성공 · $0.7466</title>
+      </circle>
+      <circle cx="287.0" cy="111.716" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156104 · C · 성공 · $1.7370</title>
+      </circle>
+      <circle cx="609.0" cy="182.225" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156104 · A′ · 성공 · $1.2028</title>
+      </circle>
+      <circle cx="127.6" cy="330.097" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · A · 성공 · $0.0826</title>
+      </circle>
+      <circle cx="288.6" cy="327.696" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · C · 성공 · $0.1008</title>
+      </circle>
+      <circle cx="449.6" cy="327.415" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · E · 성공 · $0.1029</title>
+      </circle>
+      <circle cx="610.6" cy="329.240" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · A′ · 성공 · $0.0891</title>
+      </circle>
+      <circle cx="771.6" cy="333.547" r="5" fill="#ffae76" opacity=".9">
+        <title>시험지 · 2026156105 · F · 성공 · $0.0565</title>
+      </circle>
+      <circle cx="129.2" cy="225.921" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · A · 성공 · $0.8718</title>
+      </circle>
+      <circle cx="290.2" cy="167.870" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · C · 성공 · $1.3116</title>
+      </circle>
+      <circle cx="451.2" cy="197.348" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · E · 성공 · $1.0883</title>
+      </circle>
+      <circle cx="612.2" cy="224.662" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · A′ · 성공 · $0.8813</title>
+      </circle>
+      <circle cx="773.2" cy="216.273" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156200 · F · 성공 · $0.9449</title>
+      </circle>
+      <circle cx="130.8" cy="264.919" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · A · 성공 · $0.5764</title>
+      </circle>
+      <circle cx="291.8" cy="240.776" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · C · 성공 · $0.7593</title>
+      </circle>
+      <circle cx="452.8" cy="272.341" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · E · 성공 · $0.5201</title>
+      </circle>
+      <circle cx="613.8" cy="259.110" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · A′ · 성공 · $0.6204</title>
+      </circle>
+      <circle cx="774.8" cy="266.242" r="5" fill="#abb4fc" opacity=".9">
+        <title>따뜻한 통 · 2026156201 · F · 성공 · $0.5664</title>
+      </circle>
+      <circle cx="132.4" cy="263.359" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · A · 성공 · $0.5882</title>
+      </circle>
+      <circle cx="293.4" cy="207.922" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · C · 성공 · $1.0082</title>
+      </circle>
+      <circle cx="454.4" cy="238.778" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · E · 성공 · $0.7744</title>
+      </circle>
+      <circle cx="615.4" cy="291.251" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · A′ · 성공 · $0.3769</title>
+      </circle>
+      <circle cx="776.4" cy="298.710" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156300 · F · 성공 · $0.3204</title>
+      </circle>
+      <circle cx="134.0" cy="297.406" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · A · 성공 · $0.3303</title>
+      </circle>
+      <circle cx="295.0" cy="263.925" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · C · 성공 · $0.5839</title>
+      </circle>
+      <circle cx="456.0" cy="267.318" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · E · 성공 · $0.5582</title>
+      </circle>
+      <circle cx="617.0" cy="300.359" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · A′ · 성공 · $0.3079</title>
+      </circle>
+      <circle cx="778.0" cy="279.841" r="5" fill="#e39ac6" opacity=".9">
+        <title>스포이드 · 2026156301 · F · 성공 · $0.4633</title>
+      </circle>
+    </g>
+    <g stroke-linecap="round" fill="none">
+      <g transform="translate(122.8 240.461)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156102 · A · 실패 · $0.7617</title>
+      </g>
+      <g transform="translate(283.8 224.794)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156102 · C · 실패 · $0.8803</title>
+      </g>
+      <g transform="translate(448.0 234.061)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156104 · E · 실패 · $0.8101</title>
+      </g>
+      <g transform="translate(770.0 270.546)">
+        <path stroke-width="7" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#151d19" />
+        <path stroke-width="3.5" d="M-6-6 L6 6 M-6 6 L6-6" stroke="#ffae76" />
+        <title>시험지 · 2026156104 · F · 실패 · $0.5337</title>
+      </g>
+    </g>
+  </g>
+  <text x="36" y="1013" fill="#b5c5bb" text-anchor="start" font-size="20" font-weight="400">같은 장면을 선으로 연결했다. 16개 장면 × 5개 조건 = 80회 실행</text>
+</svg>
