@@ -36,6 +36,10 @@ F가 한 묶음 안에서 새 센서 입력을 보고 경로를 바꿀 수 있�
 
 ## 시뮬레이션과 센서 기록
 
+[호출 수와 환산액 그래프](https://hedy23.github.io/so101-keypose-sensing/#paired-scenes)는 시드별로 A·C·E·A′·F를 연결한다. [센서 입력 횟수](https://hedy23.github.io/so101-keypose-sensing/#channel-totals)는 921개 호출에서 새 표본과 이력 표본을 합쳐 채널별로 한 번씩 센다. 왼손과 오른손의 촉각은 한 채널로 합친다. 센서를 따로 요청한 명령 수와는 단위가 다르다.
+
+[가열 시험지 동시 재생](https://hedy23.github.io/so101-keypose-sensing/#timing-film)은 시드 2026156102에서 다섯 조건의 영상을 공통 시뮬레이션 시각으로 맞춘다. [침지 기록 30건](../../docs/sensing-feedback/keypose-immersion.csv)은 기존 18건과 후속 A′·F의 저장된 명령을 MuJoCo에서 다시 실행한 12건을 합쳤다. 34 °C를 넘긴 15회 중 11회가 과제에 성공했지만 첫 침지 때도 34 °C 이상인 실행은 없었다. 나머지 15회는 온도 기준에 미달했고 모두 마른 채로 끝났다.
+
 [다섯 조건 통합 플레이어](https://hedy23.github.io/so101-keypose-sensing/#astra-runs)에서 같은 장면의 기존 48회와 후속 32회를 전환할 수 있다. 각 영상의 왼쪽은 연구자 시점이며, 모델에 전달된 표본은 호출별 센서 패널에서 확인한다. [얇은 캔 이송의 F 4번째 호출](https://hedy23.github.io/so101-keypose-sensing/?case=2026156003-F&call=4#astra-runs)은 두 자세를 연달아 실행한 후 손목 카메라와 양손 촉각만 요청한 사례다. 해당 결과는 다음 모델 호출에서 관측할 수 있다.
 
 F가 전송한 조작 명령 116개 중 19개는 센서 스킬 1개, 79개는 2개, 18개는 3개를 동작 직후에 요청했다. 작업에 따라 별도 관측도 47회 요청했다. 관측 없이 명령을 마치는 것도 허용되지만 이번 116개 조작 명령에는 모두 요청이 들어 있었다. 명령이 거부되면 요청한 센서가 반환되지 않을 수 있다. 사용 가능한 스킬의 설명과 실제 관측 데이터는 구분한다.
@@ -129,27 +133,29 @@ python tools/replay_keypose_study.py
 
 ### 2. 다섯 조건을 같은 환경에서 측정
 
+새 실행은 기본적으로 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)와 xhigh를 사용한다. 모델 이름은 실행 전 계획과 각 실험의 `manifest.json`에서 확인할 수 있다. 2026-12-24에 측정한 [기존 기록](manifest.json)은 GPT-6.2 Astra다. 이전 모델을 명시하려면 `--model gpt-6.2-astra`를 사용한다. 실행 폴더가 모델별로 다르고 기존 원장과 코드가 다르면 중단된다. 이전 원장의 재현에는 [변경 전 코드](https://github.com/hedy23/so101-keypose-sensing/tree/e4b2a9e9c189e9e5df159c3227d8f19956c45503)를 사용할 수 있다.
+
 `codex` CLI가 PATH에 있어야 하며 원 연구와 같은 ChatGPT 로그인, 모델 접근 권한이 필요하다. **아래의 `--live`는 구독 사용량을 소모한다.** 한 가지 모드를 고른다.
 
 ```sh
 python tools/run_keypose_study.py --live
 python tools/summarize_keypose_study.py
-python tools/keypose_results.py --live-root runs/keypose-study
+python tools/keypose_results.py --live-root runs/keypose-study-gpt-6.3-astra
 ```
 
-[전체 일정](assignments.csv)은 얇은 캔 6장면, 시험지 6장면, 스포이드와 따뜻한 통 각 2장면에 5조건씩 총 80회다. [기존 배정표](../2026-12-05/assignments.csv)의 시드, 배치, 회차와 A·C·E의 상대 순서를 보존한다. AP와 F의 삽입 위치를 순환시키고, 과제 안에서 어느 쪽을 먼저 실행할지 번갈아 배정한다. 결과 폴더는 `runs/keypose-study/`다.
+[전체 일정](assignments.csv)은 얇은 캔 6장면, 시험지 6장면, 스포이드와 따뜻한 통 각 2장면에 5조건씩 총 80회다. [기존 배정표](../2026-12-05/assignments.csv)의 시드, 배치, 회차와 A·C·E의 상대 순서를 보존한다. AP와 F의 삽입 위치를 순환시키고, 과제 안에서 어느 쪽을 먼저 실행할지 번갈아 배정한다. 결과 폴더는 `runs/keypose-study-gpt-6.3-astra/`다.
 
 기존 48회와 [추가 32회](extension.csv)만 탐색적으로 비교하려면 다음을 사용한다.
 
 ```sh
 python tools/run_keypose_study.py --mode extension --live
 python tools/summarize_keypose_study.py --mode extension
-python tools/keypose_results.py --live-root runs/keypose-extension
+python tools/keypose_results.py --live-root runs/keypose-extension-gpt-6.3-astra
 ```
 
-이 모드는 `runs/keypose-extension/`에 저장하고 [과거 원장](../2026-12-05/subscription-study/episodes.csv)의 A·C·E를 `historical-2026-12-05`로 명시한다. 과거와 현재의 모델 버전, 캐시, 시간대, 로봇 형상 차이가 섞일 수 있다.
+이 모드는 `runs/keypose-extension-gpt-6.3-astra/`에 저장하고 [과거 원장](../2026-12-05/subscription-study/episodes.csv)의 A·C·E를 `historical-2026-12-05`로 명시한다. 과거와 현재의 모델 버전, 캐시, 시간대, 로봇 형상 차이가 섞일 수 있다.
 
-두 모드 모두 원본 `Astra`, `simulate`, `episode_key`를 호출한다. 모델은 GPT-6.2 Astra, 추론 강도 xhigh, 이력 5회, 채널별 최근 표본, 원본 이미지, 희소 촉각 인코딩을 사용한다. 판단 상한은 시험지 72회, 나머지 30회다. 모델 응답을 기다리는 동안 물리 시계는 멈춘다. 기본 동시 실행 수는 2이며 `--workers 1`로 순차 실행할 수 있다. 같은 명령으로 재개하면 완료된 실행을 건너뛴다. 일부만 기록된 실행, 통신 장애, 설정과 코드가 다른 기록이 있으면 원장을 보호하기 위해 중단한다.
+두 모드 모두 원본 `Astra`, `simulate`, `episode_key`를 호출한다. 기본 모델은 GPT-6.3 Astra, 추론 강도 xhigh, 이력 5회, 채널별 최근 표본, 원본 이미지, 희소 촉각 인코딩을 사용한다. 판단 상한은 시험지 72회, 나머지 30회다. 모델 응답을 기다리는 동안 물리 시계는 멈춘다. 기본 동시 실행 수는 2이며 `--workers 1`로 순차 실행할 수 있다. 같은 명령으로 재개하면 완료된 실행을 건너뛴다. 일부만 기록된 실행, 통신 장애, 설정과 코드가 다른 기록이 있으면 원장을 보호하기 위해 중단한다.
 
 ### 3. 결과 해석
 
@@ -170,6 +176,8 @@ python tools/check_keypose_summary.py
 python tools/keypose_diagnostics.py
 python tools/keypose_results.py
 python tools/keypose_site.py
+python tools/keypose_dashboard.py
+python tools/keypose_figure.py
 ```
 
 [조건별 비교](comparisons.csv)에서 `total_difference`는 비교 조건에서 기준 조건을 뺀 총 토큰이다. 먼저 기준 조건의 호출당 평균을 고정해 호출 수 차이를 계산하고, 이어서 비교 조건의 호출 수를 고정해 평균 차이를 계산했다. 두 항의 합은 실제 총 토큰 차이와 같다. 이는 산술 분해이며 원인을 분리해 측정한 값으로 해석할 수 없다. `both_success`는 두 조건이 모두 성공한 장면 수다.
