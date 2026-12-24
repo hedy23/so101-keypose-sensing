@@ -204,6 +204,21 @@
 .chapter-body #top.pilot-hero {width: 100%; border-top: 1px solid var(--line); margin: 2rem 0;}
 
 .story-contents summary { cursor: pointer; font-weight: 650; margin-bottom: .8rem; }
+
+/* E and F share endpoint sensing. Align the two moments when E calls the model. */
+#ef-flow {scroll-margin-top: 1.25rem}
+.ef-steps {margin: 1.25rem 0; text-align: center; word-break: keep-all; font-size: clamp(.82rem, 1.3vw, .98rem); line-height: 1.5}
+.ef-start, .ef-end {padding: .65rem; font-weight: 650; background: #19211d; border-block: 1px solid #3d5145}
+.ef-lanes {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(.5rem, 2vw, 1.25rem)}
+.ef-lane {--tone: #f0c783; display: grid; grid-row: span 5; grid-template-rows: subgrid}
+.ef-lane + .ef-lane {--tone: #92dfba}
+#ef-flow h4 {font: inherit; font-weight: 700; margin: 0; padding-block: .8rem .45rem; color: var(--tone)}
+#ef-flow ol {display: grid; grid-row: span 4; grid-template-rows: subgrid; margin: 0; padding: 0; list-style: none}
+#ef-flow li {position: relative; display: grid; align-content: center; margin: 0 0 1.45rem; padding: .55rem .3rem; border: 1px solid #39453e; background: #161c19}
+#ef-flow li::after {content: "↓"; position: absolute; top: 100%; inset-inline: 0; color: var(--tone); line-height: 1.45rem}
+#ef-flow li.ef-key {border-color: var(--tone); background: color-mix(in srgb, var(--tone) 10%, #101212)}
+#ef-flow li.ef-skip {border-style: dashed; background: transparent; color: var(--tone)}
+#ef-flow li b {color: var(--tone)}
 @media(max-width:900px) {
   .story-contents { border-block: 1px solid var(--line); padding: .9rem 0; }
   .story-contents details:not([open]) summary { margin-bottom: 0; }

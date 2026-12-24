@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="materials.css?v=decision-camera-2">
   <link rel="stylesheet" href="task-demos.css?v=decision-camera-2">
   <link rel="stylesheet" href="pilot.css?v=decision-camera-2">
-  <link rel="stylesheet" href="story.css?v=unified-1">
+  <link rel="stylesheet" href="story.css?v=unified-2">
   <script defer src="force-field.js?v=sensor-board-1"></script>
   <script defer src="sensor-board.js?v=sensor-board-2"></script>
   <script defer src="tactile.js?v=decision-camera-2"></script>
@@ -105,7 +105,7 @@
   </section>
 </div>
 <div class="home-reading wrap"><aside class="story-contents" id="contents"><details id="chapter-menu" open><summary>연구 목차</summary><nav aria-label="연구 안내 목차">
-<div class="toc-group"><h2>본실험</h2><a href="#astra-runs">로봇 실행과 모델 입력</a><a href="#comparison">성공률·호출·비용</a><a href="#keypose-results">연속 동작 실측</a><a href="#reconsider">상황이 바뀐 뒤의 재판단</a><a href="#sensor-cost">센서별 입력 비용</a><a href="#depth">손목 깊이</a><a href="#temperature">열화상과 침지 시점</a><a href="#model-audio">소리와 파지</a><a href="#encoding">소리 압축 실험</a><a href="#study-design">비교 실험 설계</a></div>
+<div class="toc-group"><h2>본실험</h2><a href="#astra-runs">로봇 실행과 모델 입력</a><a href="#comparison">성공률·호출·비용</a><a href="#ef-flow">E와 F의 판단 흐름</a><a href="#keypose-results">연속 동작 실측</a><a href="#reconsider">상황이 바뀐 뒤의 재판단</a><a href="#sensor-cost">센서별 입력 비용</a><a href="#depth">손목 깊이</a><a href="#temperature">열화상과 침지 시점</a><a href="#model-audio">소리와 파지</a><a href="#encoding">소리 압축 실험</a><a href="#study-design">비교 실험 설계</a></div>
 <div class="toc-group"><h2>센서 실험실</h2><a href="#field-study">센서 점검 영상</a><a href="#observatory">15초 동기화 기록</a><a href="#demos">작업 지시와 판정</a><a href="#native-title">그리퍼 촉각</a><a href="#materials">시료별 계측</a><a href="#rig">장치와 배치</a></div>
 <div class="toc-group"><h2>초기 파일럿</h2><a href="#top">8회 실행과 모델 입력</a><a href="#overview">파일럿 결과</a><a href="#inputs">센서 표본의 이력</a></div>
 <div class="toc-group"><h2>자료</h2><a href="#record">논문·데이터·코드</a></div>
@@ -162,6 +162,37 @@
 <section class="result-block totals-section"><h3 id="comparison-tables">조건별·과제별 수치</h3>
 <div class="table-viewport" tabindex="0" role="region" aria-label="공통 장면의 세 조건 비교"><table id="condition-totals"><thead><tr><th scope='col'>조건</th><th scope='col'>성공 / 배정</th><th scope='col' aria-label="모델 판단 횟수" title="모델 판단 횟수"><span class="long-label">모델 판단 횟수</span><span class="short-label">모델 호출</span></th><th scope='col' aria-label="별도 센서 데이터 요청" title="별도 센서 데이터 요청"><span class="long-label">별도 센서 데이터 요청</span><span class="short-label">별도 관측</span></th><th scope='col' aria-label="성공 1건당 환산액" title="성공 1건당 환산액"><span class="long-label">성공 1건당 환산액</span><span class="short-label">성공당 환산액</span></th></tr></thead><tbody><tr><th scope='row'>A · 전체 센서</th><td>15 / 16</td><td>134</td><td>12</td><td>$0.638</td></tr><tr><th scope='row'>C · 별도 요청</th><td>15 / 16</td><td>270</td><td>129</td><td>$0.930</td></tr><tr><th scope='row'>E · 동작 직후 요청</th><td>15 / 16</td><td>192</td><td>52</td><td>$0.876</td></tr></tbody></table></div>
 <div class="table-viewport" tabindex="0" role="region" aria-label="과제별 성공과 평균 호출"><table id="task-totals"><caption>과제별 성공 / 배정 · 한 실행의 평균 호출 수</caption><thead><tr><th scope="col">과제</th><th scope="col">전체 A</th><th scope="col">별도 요청 C</th><th scope="col">동작 직후 E</th></tr></thead><tbody><tr><th scope='row'>얇은 캔 이송</th><td>6 / 6 · 10.5회</td><td>6 / 6 · 22.2회</td><td>6 / 6 · 15.7회</td></tr><tr><th scope='row'>순간 가열 시험지</th><td>5 / 6 · 6.5회</td><td>5 / 6 · 11.2회</td><td>5 / 6 · 9.0회</td></tr><tr><th scope='row'>단단한 통 이송</th><td>2 / 2 · 9.5회</td><td>2 / 2 · 21.5회</td><td>2 / 2 · 12.5회</td></tr><tr><th scope='row'>스포이드 한 방울</th><td>2 / 2 · 6.5회</td><td>2 / 2 · 13.5회</td><td>2 / 2 · 9.5회</td></tr></tbody></table></div>
+</section>
+<section class="result-block" id="ef-flow" aria-labelledby="ef-title">
+<h3 id="ef-title">E와 F는 언제 다시 판단할까?</h3>
+<p>E와 F 모두 필요한 센서를 골라 받는다. 그리퍼를 벌린 뒤 캔 쪽으로 이동한다면, 두 동작 사이에 모델이 다시 판단하는지가 다르다.</p>
+<div class="ef-steps">
+  <div class="ef-start">그리퍼를 벌린 뒤 캔 쪽으로 이동</div>
+  <div class="ef-lanes">
+    <div class="ef-lane">
+      <h4>E · 모델 호출 2회</h4>
+      <ol>
+        <li><b>판단 ①</b>그리퍼 벌리기 지시</li>
+        <li>그리퍼를 벌리고 상태 반환</li>
+        <li class="ef-key"><b>판단 ②</b>이동할 위치 결정</li>
+        <li>이동 후 선택한 센서 전달</li>
+      </ol>
+    </div>
+    <div class="ef-lane">
+      <h4>F · 모델 호출 1회</h4>
+      <ol>
+        <li class="ef-key"><b>판단 ①</b>벌리기와 이동을 함께 지시</li>
+        <li>그리퍼 벌리기</li>
+        <li class="ef-skip">모델 재호출 없이 진행</li>
+        <li>이동 후 선택한 센서 전달</li>
+      </ol>
+    </div>
+  </div>
+  <div class="ef-end">결과를 보고 다음 행동 판단</div>
+</div>
+<p><a href="https://arxiv.org/html/2611.34750v1">SOLVE</a>는 한 번에 최대 다섯 개의 목표 자세를 계획한다. F는 이 방식을 SO-ARM101에 맞춰 최대 세 자세로 적용했다. 중간 확인이 필요하면 한 동작만 지시할 수 있다.</p>
+<p class="note">실제 장면 · 따뜻한 통 이송 (2026156201)<br>통을 들어 올려 옆으로 옮길 때 E는 두 번, F는 한 번 판단했다. 장면 전체의 호출 수는 E가 11회, F가 12회였다.</p>
+<p class="links"><a href="?case=2026156201-E&amp;call=7#astra-runs">E 7회차 · 들어 올리기</a><a href="?case=2026156201-E&amp;call=8#astra-runs">E 8회차 · 옮기기</a><a href="?case=2026156201-F&amp;call=9#astra-runs">F 9회차 · 두 동작 함께 보기</a></p>
 </section>
 <section class="result-block" id="keypose-results" aria-labelledby="keypose-results-title">
 <h3 id="keypose-results-title">연속 동작을 계획하면 총 토큰은 얼마나 달라질까?</h3>
